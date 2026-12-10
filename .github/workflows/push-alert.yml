@@ -1,0 +1,62 @@
+# Push tripwire (2026-12-10, "can I be alerted if either is hacked?").
+#
+# Every push to main is checked against the GitHub logins that are allowed
+# to push. Anyone else pushing — a stolen token, a compromised account, a
+# collaborator who should not exist — produces an email to the operator
+# within a minute, naming the actor and the commits. The expected logins
+# live in the EXPECTED_PUSH_ACTORS repository variable (comma-separated,
+# Settings → Secrets and variables → Actions → Variables); the sweep bot's
+# branch is not main, so it never trips this.
+#
+# Needs the RESEND_API_KEY repository secret (same value as the app repo).
+
+name: Alert on unexpected push
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check-actor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Compare the pusher with the allowed list
+        id: check
+        env:
+          ACTOR: ${{ github.actor }}
+          EXPECTED: ${{ vars.EXPECTED_PUSH_ACTORS }}
+        run: |
+          if [ -z "$EXPECTED" ]; then
+            echo "EXPECTED_PUSH_ACTORS is not set; treating every push as unexpected until it is."
+            echo "unexpected=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          IFS=',' read -ra ALLOWED <<< "$EXPECTED"
+          for a in "${ALLOWED[@]}"; do
+            if [ "$(echo "$a" | xargs)" = "$ACTOR" ]; then
+              echo "unexpected=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          done
+          echo "unexpected=true" >> "$GITHUB_OUTPUT"
+      - name: Email the operator
+        if: steps.check.outputs.unexpected == 'true'
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          ACTOR: ${{ github.actor }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+          MSG: ${{ github.event.head_commit.message }}
+          URL: ${{ github.event.compare }}
+        run: |
+          if [ -z "$RESEND_API_KEY" ]; then echo "RESEND_API_KEY secret missing; cannot email."; exit 1; fi
+          SUBJECT="🚨 Unexpected push to $REPO by $ACTOR"
+          SAFE_MSG=$(printf '%s' "$MSG" | head -c 300 | sed 's/[<>&]/ /g')
+          BODY=$(printf '<div style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:600px;margin:0 auto;padding:20px"><p style="font-size:14px;color:#111"><strong>%s</strong> pushed to <strong>%s</strong> main and is not in EXPECTED_PUSH_ACTORS.</p><p style="font-size:13px;color:#374151">Commit %s<br>%s</p><p style="font-size:13px"><a href="%s">See the diff on GitHub</a></p><p style="font-size:13px;color:#b91c1c">If this was not you: revoke the account&#39;s sessions and tokens at github.com/settings/security, then roll back main.</p></div>' "$ACTOR" "$REPO" "${SHA:0:7}" "$SAFE_MSG" "$URL")
+          jq -n --arg from "Campaign Owl <alerts@campaignowl.co.uk>" --arg to "maria@campaignowl.co.uk" --arg subject "$SUBJECT" --arg html "$BODY" \
+            '{from:$from,to:[$to],subject:$subject,html:$html}' > payload.json
+          curl -sS -f -X POST https://api.resend.com/emails \
+            -H "Authorization: Bearer $RESEND_API_KEY" -H "Content-Type: application/json" \
+            --data @payload.json
