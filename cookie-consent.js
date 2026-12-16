@@ -84,16 +84,26 @@
     }
   }
 
+  // Google Analytics leaves out anything sent before Accept, so send this page
+  // again, plus the page's key event if it has one (checklist-sent.html).
+  function resendAfterAccept() {
+    if (typeof window.gtag !== 'function') return;
+    window.gtag('event', 'page_view');
+    if (typeof window.coKeyEvent === 'function') window.coKeyEvent();
+  }
+
   function announce(choice) {
     try { window.dispatchEvent(new CustomEvent('cookie-consent-change', { detail: choice })); } catch (e) {}
   }
 
   function applyAccept() {
+    var alreadyAccepted = currentChoice() === 'granted';
     try { localStorage.setItem(STORAGE_KEY, 'granted'); } catch (e) {}
     try { localStorage.setItem(STORAGE_TS_KEY, new Date().toISOString()); } catch (e) {}
     hideBanner();
     grantConsentUpgrade();
     loadAllTags();
+    if (!alreadyAccepted) resendAfterAccept();
     announce('granted');
   }
 

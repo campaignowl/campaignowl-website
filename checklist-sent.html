@@ -36,6 +36,19 @@
   gtag('config', 'AW-18263347504', {
     linker: { domains: ['campaignowl.co.uk', 'app.campaignowl.com'] }
   });
+  // GA4 key event. The form only sends people here once the checklist is on its
+  // way. cookie-consent.js calls this again if they accept on this page; the
+  // note in storage, kept only after Accept, stops a refresh counting twice.
+  window.coKeyEvent = function () {
+    try {
+      if (localStorage.getItem('cookie_consent') === 'granted' && (localStorage.getItem('cookie_consent_at') || '') >= '2026-12-16T20:00:00.000Z') {
+        if (localStorage.getItem('ga_sent_checklist_download')) return;
+        localStorage.setItem('ga_sent_checklist_download', '1');
+      }
+    } catch (e) {}
+    gtag('event', 'checklist_download');
+  };
+  window.coKeyEvent();
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-LWRQTR3Q8H"></script>
 

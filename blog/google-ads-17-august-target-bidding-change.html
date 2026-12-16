@@ -6,6 +6,13 @@
   function gtag(){ dataLayer.push(arguments); }
   window.gtag = gtag;
   gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+  // Google forgets the cookie choice between pages, so put back an Accept
+  // before the config lines below send this page view.
+  try {
+    if (localStorage.getItem('cookie_consent') === 'granted' && (localStorage.getItem('cookie_consent_at') || '') >= '2026-12-16T20:00:00.000Z') {
+      gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+    }
+  } catch (e) {}
   gtag('set', 'url_passthrough', true);
   gtag('js', new Date());
   gtag('config', 'G-LWRQTR3Q8H', { linker: { domains: ['campaignowl.co.uk', 'app.campaignowl.com'] } });
