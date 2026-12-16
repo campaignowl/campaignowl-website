@@ -35,6 +35,10 @@
  * their mind, drop a button anywhere with onclick="cookieConsent.reopen()"
  * (e.g. in the privacy policy footer).
  *
+ * Each choice also sends a 'cookie-consent-change' event on window, with
+ * 'granted' or 'denied' as its detail. attribution.js starts or deletes what
+ * it stores from that, so load both scripts on any page that uses it.
+ *
  * reCAPTCHA cookies are NOT covered here — they're security cookies,
  * exempt from PECR consent. Disclosed in privacy.html for transparency.
  */
@@ -68,19 +72,34 @@
     }
   }
 
+  function announce(choice) {
+    try { window.dispatchEvent(new CustomEvent('cookie-consent-change', { detail: choice })); } catch (e) {}
+  }
+
   function applyAccept() {
     try { localStorage.setItem(STORAGE_KEY, 'granted'); } catch (e) {}
     try { localStorage.setItem(STORAGE_TS_KEY, new Date().toISOString()); } catch (e) {}
     hideBanner();
     grantConsentUpgrade();
     loadAllTags();
+    announce('granted');
   }
 
   function applyReject() {
     try { localStorage.setItem(STORAGE_KEY, 'denied'); } catch (e) {}
     try { localStorage.setItem(STORAGE_TS_KEY, new Date().toISOString()); } catch (e) {}
     hideBanner();
-    // Do not load tags. Page session continues without analytics/marketing.
+    // Do not load tags. Someone withdrawing had already accepted on this
+    // page, so turn Google's consent back off as well.
+    if (typeof window.gtag === 'function') {
+      window.gtag('consent', 'update', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied'
+      });
+    }
+    announce('denied');
   }
 
   function loadAllTags() {
@@ -115,7 +134,7 @@
             '<p style="font-size:13px;line-height:1.6;margin:0">' +
               'We\'d like to use optional analytics and marketing cookies to understand how Campaign Owl is found and used. ' +
               'Essential security cookies (for the contact form) are always on. ' +
-              '<a href="privacy.html" style="color:#b45309;text-decoration:underline">Read our privacy policy</a>.' +
+              '<a href="/privacy.html" style="color:#b45309;text-decoration:underline">Read our privacy policy</a>.' +
             '</p>' +
           '</div>' +
           '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
@@ -175,12 +194,7 @@
     // Programmatically re-open the banner so users can change their mind.
     // Wire into a privacy-page button: onclick="cookieConsent.reopen()".
     reopen: function () {
-      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-      try { localStorage.removeItem(STORAGE_TS_KEY); } catch (e) {}
-      if (registeredTags.length === 0) {
-        // Nothing registered to consent to — still show, but choosing
-        // either button just records the preference for future tags.
-      }
+      // The current choice stands until they pick again, as in the app.
       hideBanner();
       showBanner();
     },

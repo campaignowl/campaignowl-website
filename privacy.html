@@ -68,7 +68,7 @@ footer p{font-size:12px;color:#444}
 
 <div class="container content">
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: March 2026</p>
+  <p class="updated">Last updated: December 2026</p>
 
   <h2>Who we are</h2>
   <p>Campaign Owl is a paid advertising account management tool developed and operated in the United Kingdom. Campaign Owl is a trading name of <strong>Online PPC By Maria Ltd</strong>, registered in England &amp; Wales, Company No. 08483336. Our registered office is 71-75 Shelton Street, Covent Garden, London, WC2H 9JQ. We are the data controller for the information you provide; our ICO Registration No. is ZC143714.</p>
@@ -118,9 +118,15 @@ footer p{font-size:12px;color:#444}
   <h2>Cookies</h2>
   <p>Our website uses one cookie automatically: <strong>_GRECAPTCHA</strong>, set by Google reCAPTCHA on the contact form. This is a security cookie that prevents spam and bot submissions. Under UK PECR and ICO guidance, security cookies are classed as &ldquo;strictly necessary&rdquo; and are exempt from the consent requirement &mdash; meaning we can set this cookie without asking, but we still disclose it here.</p>
   <p>This marketing site uses <strong>Google Analytics 4</strong> in Google&rsquo;s Consent Mode. Until you accept via the cookie banner, the Google tag operates in a cookieless mode: it sets <strong>no cookies</strong> and sends only anonymous, aggregated pings (no identifiers that track you across visits). If you click Accept, the tag is upgraded and standard GA4 cookies (<strong>_ga</strong> and similar) are set to measure visits and, where you arrived via one of our ads, attribute sign-ups to the campaign. If you reject or ignore the banner, no analytics or advertising cookies are ever set. We run no Facebook Pixel, no LinkedIn Insight Tag, and no session replay tools.</p>
-  <p>The Campaign Owl app itself (at app.campaignowl.com) does use Google Analytics 4 and Vercel Analytics. Those are governed by a separate cookie consent banner inside the app and default to denied until you accept.</p>
-  <p>You can change your cookie preferences at any time:</p>
-  <p><button onclick="cookieConsent.reopen()" style="padding:10px 16px;border:1px solid #2a2a2a;background:transparent;color:#f5f5f5;font-size:13px;font-weight:600;border-radius:8px;cursor:pointer;font-family:inherit">Manage cookie preferences</button></p>
+  <p><strong>Where your visit came from.</strong> If you click Accept, we also save a note in your browser&rsquo;s local storage, which works like a cookie. It records where your visit came from (the source, campaign and referring page), the first page you saw here, and the time. We keep it for 90 days. While it is there:</p>
+  <ul>
+    <li>We count your visit, the page sections you reach and the buttons you click. Those counts don&rsquo;t include your name, email address or IP address.</li>
+    <li>Links from this site to the Campaign Owl app carry those details. If you also accept cookies in the app, we save them with your account when you sign up, so we can see which of our marketing works.</li>
+  </ul>
+  <p>If you reject or ignore the banner, we don&rsquo;t save or send any of this.</p>
+  <p>The Campaign Owl app itself (at app.campaignowl.com) uses Google Analytics 4, Vercel Analytics and its own 90-day cookie recording where your visit came from. The app has its own cookie banner, and sets none of those cookies until you accept there.</p>
+  <p>You can change your mind at any time. To withdraw your consent, use the button below and choose &ldquo;Reject optional&rdquo;, which deletes the saved details from your browser. The app has its own button on <a href="https://app.campaignowl.com/privacy">its privacy page</a>.</p>
+  <p><button onclick="cookieConsent.reopen()" style="padding:10px 16px;border:1px solid #2a2a2a;background:transparent;color:#1f1a12;font-size:13px;font-weight:600;border-radius:8px;cursor:pointer;font-family:inherit">Manage cookie preferences</button></p>
   <p>To withdraw consent to reCAPTCHA, avoid the contact form (email us directly instead) or block reCAPTCHA cookies in your browser settings.</p>
 
   <h2>Changes to this policy</h2>
@@ -141,6 +147,7 @@ footer p{font-size:12px;color:#444}
 
 <script src="cookie-consent.js"></script>
 <script>cookieConsent.init({ tags: [] });</script>
+<script src="attribution.js"></script>
 
 </body>
 </html>
