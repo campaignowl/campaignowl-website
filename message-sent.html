@@ -15,6 +15,19 @@
     ad_personalization: 'denied',
     analytics_storage: 'denied'
   });
+  // This page view IS the conversion, so someone who already accepted must be
+  // counted as accepted before the config lines below send it. Waiting for
+  // cookie-consent.js at the foot of the page would be too late.
+  try {
+    if (localStorage.getItem('cookie_consent') === 'granted') {
+      gtag('consent', 'update', {
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted',
+        analytics_storage: 'granted'
+      });
+    }
+  } catch (e) {}
   gtag('set', 'url_passthrough', true);
   gtag('js', new Date());
   gtag('config', 'G-LWRQTR3Q8H', {
@@ -89,5 +102,9 @@ footer p{font-size:12px;color:#444}
     </div>
   </div>
 </div>
+
+<script src="/cookie-consent.js"></script>
+<script>cookieConsent.init({ tags: [{ name: 'Google tag (GA4)', load: function () {} }] });</script>
+<script src="/attribution.js"></script>
 </body>
 </html>

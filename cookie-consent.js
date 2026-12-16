@@ -132,7 +132,7 @@
           '<div>' +
             '<p style="font-weight:700;color:#1f1a12;font-size:14px;margin:0 0 6px">Cookies</p>' +
             '<p style="font-size:13px;line-height:1.6;margin:0">' +
-              'We\'d like to use optional analytics and marketing cookies to understand how Campaign Owl is found and used. ' +
+              'We\'d like to use optional cookies for analytics and advertising. They show us how Campaign Owl is found and used, and let us share data about your visit with Google to measure our ads and show you ads that are more relevant to you. ' +
               'Essential security cookies (for the contact form) are always on. ' +
               '<a href="/privacy.html" style="color:#b45309;text-decoration:underline">Read our privacy policy</a>.' +
             '</p>' +
