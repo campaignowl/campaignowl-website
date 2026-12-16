@@ -41,7 +41,7 @@ nav .container{display:flex;align-items:center;gap:10px;max-width:960px}
 .nav-links{margin-left:auto;display:flex;gap:18px;font-size:13px;align-items:center}
 .nav-links a{color:var(--text)}
 .nav-links .nav-trial,.nav-links .nav-trial:hover{background:var(--amber);color:#fff;font-weight:700;padding:8px 14px;border-radius:8px;text-decoration:none;white-space:nowrap}
-.content{padding:0 0 72px}
+.content{padding:0 0 72px}@media(max-width:768px){.content{padding-left:24px;padding-right:24px}}
 .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);font-weight:700;margin-bottom:10px}
 h1{font-size:34px;line-height:1.15;font-weight:800;color:var(--bright);margin-bottom:12px;letter-spacing:-.01em}
 .meta{font-size:13px;color:var(--dim);margin-bottom:32px}
@@ -64,7 +64,8 @@ td:first-child{font-weight:600;color:var(--bright);width:34%}
 footer{border-top:1px solid var(--border);padding:24px 0;text-align:center}
 footer p{font-size:12px;color:var(--dim)}
 footer .links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:10px;font-size:13px}
-@media(max-width:600px){h1{font-size:28px}.nav-links{gap:10px;font-size:12px}.nav-links a{white-space:nowrap}.nav-links .nav-trial{padding:8px 10px}.nav-logo{gap:8px;font-size:14px;line-height:1.2}.nav-links a:not(.nav-keep){display:none}}</style>
+.table-scroll{overflow-x:auto;margin:18px 0 24px}.table-scroll table{margin:0}
+@media(max-width:600px){th,td{padding:9px 6px 9px 0}table{font-size:12.5px}h1{font-size:28px}.nav-links{gap:10px;font-size:12px}.nav-links a{white-space:nowrap}.nav-links .nav-trial{padding:8px 10px}.nav-logo{gap:8px;font-size:14px;line-height:1.2}.nav-links a:not(.nav-keep){display:none}}</style>
 </head>
 <body>
 <nav>
@@ -86,6 +87,7 @@ footer .links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin
   <p class="meta">Facts checked on 27 August 2026 from each company's public site; pricing rechecked on 1 October 2026 from public listings. If something's out of date, <a href="mailto:maria@campaignowl.co.uk">tell me</a> and I'll fix it.</p>
 
 <p>Adalysis is an audit-first PPC tool with letter grades, 100+ prebuilt alerts and a free Google Ads audit report before you sign up. Campaign Owl shares the audit-first DNA — severity-scored findings with the monthly £ at risk — and adds the operations layer around it: tasks, client comms, tracking setup and an account builder. Here's the comparison.</p>
+<div class="table-scroll">
 <table>
   <tr><th></th><th>Adalysis</th><th>Campaign Owl</th></tr>
   <tr><td>Pricing</td><td>Priced by monthly ad spend, with unlimited accounts and users. From about $149/month up to $50k spend; about $296/month at $250k (check their site for current pricing)</td><td>Starter £79 · Pro £149 · Agency £199 · Enterprise £349 per month (+VAT), by number of accounts</td></tr>
@@ -101,6 +103,7 @@ footer .links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin
   <tr><td>AI</td><td>Limited</td><td>Read-only Copilot over your data; MCP server for Claude</td></tr>
   <tr><td>Company</td><td>UK-founded · onboarding sessions included in plans</td><td>UK · founded by a working PPC manager, 18 years in Google Ads</td></tr>
 </table>
+</div>
 <h2>Pick Adalysis if…</h2>
 <ul><li>You want daily automated audits with a huge library of alerts you can customise.</li><li>You need Microsoft Ads covered.</li><li>Audit depth is the whole job and you already have your own reporting and task system.</li></ul>
 <h2>Pick Campaign Owl if…</h2>
