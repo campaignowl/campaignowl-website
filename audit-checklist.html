@@ -47,6 +47,7 @@ nav{padding:16px 0;border-bottom:1px solid var(--border);margin-bottom:40px}
 nav .container{display:flex;align-items:center;gap:10px}
 .nav-logo-icon{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#f59e0b,#d97706);display:flex;align-items:center;justify-content:center;font-size:18px}
 .nav-logo-text{font-weight:700;font-size:15px;color:var(--bright)}
+.nav-trial,.nav-trial:hover{background:var(--amber);color:#fff;font-size:13px;font-weight:700;padding:8px 14px;border-radius:8px;text-decoration:none;white-space:nowrap}
 .nav-print{margin-left:auto;font-size:13px;border:1px solid var(--border);border-radius:8px;padding:6px 12px;color:var(--text);background:none;cursor:pointer;font-family:inherit}
 .nav-print:hover{color:var(--bright);border-color:#333}
 h1{font-size:30px;font-weight:700;color:var(--bright);line-height:1.25;margin-bottom:12px;letter-spacing:-0.01em}
@@ -64,10 +65,11 @@ li.pt strong{color:var(--bright);font-weight:600}
 .cta a.btn:hover{text-decoration:none;filter:brightness(1.08)}
 footer{border-top:1px solid var(--border);padding:24px 0 64px;text-align:center;margin-top:40px}
 footer p{font-size:12px;color:#444}
+@media(max-width:480px){nav .container{flex-wrap:wrap}nav .nav-trial{margin-left:auto}nav .nav-print{order:3;margin-left:0}}
 @media print{
   :root{--bg:#fff;--surface:#fff;--border:#ddd;--text:#333;--bright:#000;--amber:#b45309}
   body{background:#fff;color:#333}
-  nav .nav-print,.cta,footer{display:none}
+  nav .nav-print,nav .nav-trial,.cta,footer{display:none}
   li.pt{break-inside:avoid;border-bottom:1px solid #eee}
   li.pt .n{border-color:#bbb;color:#555}
   h2{break-after:avoid}
@@ -82,6 +84,7 @@ footer p{font-size:12px;color:#444}
     <div class="nav-logo-icon">🦉</div>
     <a href="index.html" class="nav-logo-text" style="color:var(--bright)">CampaignOwl</a>
     <button class="nav-print" onclick="window.print()">Print / save as PDF</button>
+    <a href="https://app.campaignowl.com/signup" class="nav-trial">Start free trial</a>
   </div>
 </nav>
 

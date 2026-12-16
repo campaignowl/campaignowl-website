@@ -48,6 +48,18 @@
   var STORAGE_KEY = 'cookie_consent';
   var STORAGE_TS_KEY = 'cookie_consent_at';
 
+  // When the banner started to say that Accept covers sharing data with Google
+  // for advertising. An older Accept agreed to less, so it is dropped and the
+  // banner asks again. Same date as the app (src/lib/analytics/consent.ts) and
+  // the two thank-you pages.
+  var WORDING_SINCE = '2026-12-16T20:00:00.000Z';
+  try {
+    if (localStorage.getItem(STORAGE_KEY) === 'granted' && (localStorage.getItem(STORAGE_TS_KEY) || '') < WORDING_SINCE) {
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(STORAGE_TS_KEY);
+    }
+  } catch (e) {}
+
   var registeredTags = [];
   var initialised = false;
 

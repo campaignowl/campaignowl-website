@@ -156,7 +156,7 @@
       "name": "How much does Campaign Owl cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Four tiers, all priced per month plus VAT: Starter £79 (5 accounts, single user), Pro £149 (15 accounts, up to 3 users), Agency £199 (35 accounts, up to 10 users), Enterprise £349 (50+ accounts, unlimited users). All include a 14-day free trial."
+        "text": "Four tiers, all priced per month plus VAT: Starter £79 (5 accounts, single user), Pro £149 (15 accounts, up to 3 users), Agency £199 (35 accounts, up to 10 users), Enterprise £349 (50+ accounts, unlimited users). All include a 14-day free trial. Start free, no card needed. Add a card by day 7 to keep your full 14-day trial."
       }
     },
     {
@@ -213,6 +213,7 @@ nav .container{display:flex;align-items:center;justify-content:space-between}
 .nav-link{color:var(--dim);font-size:13px;font-weight:500;transition:color 0.2s}
 .nav-link:hover{color:var(--bright);text-decoration:none}
 .nav-links{display:flex;gap:28px;align-items:center}
+.nav-trial,.nav-trial:hover{background:var(--amber);color:#fff;font-size:13px;font-weight:700;padding:8px 14px;border-radius:8px;text-decoration:none;white-space:nowrap}
 
 /* HERO */
 .hero{padding:160px 0 100px;text-align:center;position:relative;overflow:hidden}
@@ -330,7 +331,8 @@ footer a:hover{color:var(--amber)}
   .audience-grid,.compare-grid{grid-template-columns:1fr}
   .solution-content{grid-template-columns:1fr}
   .hero{padding:120px 0 60px}
-  .nav-links .nav-link:not(:last-child){display:none}
+  .nav-links .nav-link:not(.nav-keep){display:none}
+  .nav-links{gap:10px}.nav-links a{white-space:nowrap;font-size:12px}.nav-links .nav-trial{padding:8px 10px}.nav-logo{gap:8px;font-size:14px;line-height:1.2}
   .hero-platforms{flex-wrap:wrap;gap:16px}
 }
 @media(max-width:600px){
@@ -381,7 +383,8 @@ footer a:hover{color:var(--amber)}
       <a href="#pricing" class="nav-link">Pricing</a>
       <a href="#who" class="nav-link">Who it's for</a>
       <a href="#contact" class="nav-link">Contact</a>
-      <a href="https://app.campaignowl.com" class="nav-link" style="color:var(--amber);font-weight:600">Sign in →</a>
+      <a href="https://app.campaignowl.com" class="nav-link nav-keep" style="color:var(--amber);font-weight:600">Sign in →</a>
+      <a href="https://app.campaignowl.com/signup" class="nav-trial nav-keep">Start free trial</a>
     </div>
   </div>
 </nav>
@@ -399,7 +402,7 @@ footer a:hover{color:var(--amber)}
     <div style="margin-top:22px;display:flex;justify-content:center;gap:10px 28px;flex-wrap:wrap;font-size:12.5px;color:var(--dim)">
       <a href="#tour" style="color:var(--amber);font-weight:600">▶ Watch the 90-second tour</a>
       <span>✓ Live demo and free audit — no sign-up</span>
-      <span>✓ 14-day trial, no card needed</span>
+      <span>✓ Start free, no card needed. Add a card by day 7 to keep your full 14-day trial.</span>
       <span>✓ No contracts — cancel anytime</span>
       <span>✓ Read-only by default: your accounts stay untouched</span>
     </div>
@@ -773,7 +776,7 @@ footer a:hover{color:var(--amber)}
     <div style="text-align:center">
       <div class="section-label">Pricing</div>
       <h2 class="section-title">Simple, transparent pricing</h2>
-      <div class="section-subtitle" style="margin-left:auto;margin-right:auto">14-day free trial on all plans. Cancel anytime. All prices exclude VAT.</div>
+      <div class="section-subtitle" style="margin-left:auto;margin-right:auto">Start free, no card needed. Add a card by day 7 to keep your full 14-day trial. All prices exclude VAT.</div>
     </div>
     <div class="pricing-grid">
       <!-- Starter -->

@@ -55,6 +55,9 @@ nav .container{display:flex;align-items:center;justify-content:space-between}
 .nav-logo-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center}
 .nav-link{color:var(--dim);font-size:13px;font-weight:500}
 .nav-link:hover{color:var(--bright);text-decoration:none}
+.nav-actions{display:flex;align-items:center;gap:18px}
+.nav-trial,.nav-trial:hover{background:var(--amber);color:#fff;font-size:13px;font-weight:700;padding:8px 14px;border-radius:8px;text-decoration:none;white-space:nowrap}
+@media(max-width:600px){.nav-actions .nav-link{display:none}}
 .hero{padding:150px 0 70px;text-align:center;position:relative;overflow:hidden}
 .hero::before{content:'';position:absolute;top:60px;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(245,158,11,0.13) 0%,transparent 70%);pointer-events:none}
 .hero-badge{display:inline-block;padding:6px 16px;border-radius:20px;border:1px solid var(--border);font-size:12px;color:var(--dim);margin-bottom:28px;letter-spacing:0.5px}
@@ -123,7 +126,10 @@ footer a:hover{color:var(--amber)}
       <div class="nav-logo-icon"><img src="logo-512.png" alt="Campaign Owl" width="32" height="32" style="border-radius:6px"></div>
       Campaign Owl
     </a>
-    <a href="https://app.campaignowl.com/free-audit" class="nav-link" style="color:var(--amber);font-weight:600">Run my free audit →</a>
+    <div class="nav-actions">
+      <a href="https://app.campaignowl.com/free-audit" class="nav-link" style="color:var(--amber);font-weight:600">Run my free audit →</a>
+      <a href="https://app.campaignowl.com/signup" class="nav-trial">Start free trial</a>
+    </div>
   </div>
 </nav>
 

@@ -38,8 +38,9 @@ a{color:var(--amber);text-decoration:none}a:hover{text-decoration:underline}
 nav{padding:16px 0;border-bottom:1px solid var(--border);margin-bottom:40px}
 nav .container{display:flex;align-items:center;gap:10px;max-width:960px}
 .nav-logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:var(--bright)}
-.nav-links{margin-left:auto;display:flex;gap:18px;font-size:13px}
+.nav-links{margin-left:auto;display:flex;gap:18px;font-size:13px;align-items:center}
 .nav-links a{color:var(--text)}
+.nav-links .nav-trial,.nav-links .nav-trial:hover{background:var(--amber);color:#fff;font-weight:700;padding:8px 14px;border-radius:8px;text-decoration:none;white-space:nowrap}
 .content{padding:0 0 72px}
 .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);font-weight:700;margin-bottom:10px}
 h1{font-size:34px;line-height:1.15;font-weight:800;color:var(--bright);margin-bottom:12px;letter-spacing:-.01em}
@@ -63,7 +64,7 @@ td:first-child{font-weight:600;color:var(--bright);width:34%}
 footer{border-top:1px solid var(--border);padding:24px 0;text-align:center}
 footer p{font-size:12px;color:var(--dim)}
 footer .links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:10px;font-size:13px}
-@media(max-width:600px){h1{font-size:28px}.nav-links{gap:12px}}</style>
+@media(max-width:600px){h1{font-size:28px}.nav-links{gap:10px;font-size:12px}.nav-links a{white-space:nowrap}.nav-links .nav-trial{padding:8px 10px}.nav-logo{gap:8px;font-size:14px;line-height:1.2}.nav-links a:not(.nav-keep){display:none}}</style>
 </head>
 <body>
 <nav>
@@ -74,7 +75,8 @@ footer .links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin
       <a href="/blog/">Blog</a>
       <a href="/compare/">Compare</a>
       <a href="/#pricing">Pricing</a>
-      <a href="https://app.campaignowl.com" style="color:var(--amber);font-weight:600">Sign in →</a>
+      <a href="https://app.campaignowl.com" class="nav-keep" style="color:var(--amber);font-weight:600">Sign in →</a>
+      <a href="https://app.campaignowl.com/signup" class="nav-trial nav-keep">Start free trial</a>
     </div>
   </div>
 </nav>
@@ -87,7 +89,7 @@ footer .links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin
 <table>
   <tr><th></th><th>Optmyzr</th><th>Campaign Owl</th></tr>
   <tr><td>Pricing</td><td>Priced by monthly ad spend. Essentials from about $299/month ($209 billed annually) at up to $25k spend; Premium and Enterprise above that (check their site for current pricing)</td><td>Starter £79 · Pro £149 · Agency £199 · Enterprise £349 per month (+VAT), by number of accounts</td></tr>
-  <tr><td>Free trial</td><td>14 days, no card</td><td>14 days, no card needed to start; card by day 7 to continue</td></tr>
+  <tr><td>Free trial</td><td>14 days, no card</td><td>Start free, no card needed. Add a card by day 7 to keep your full 14-day trial.</td></tr>
   <tr><td>Free tier / try before signup</td><td>Free PPC tools page; trial requires connecting an account</td><td>Free instant audit of any account, no sign-up</td></tr>
   <tr><td>Microsoft Ads</td><td>Yes — Google, Microsoft, Amazon and more</td><td>No — Google Ads only</td></tr>
   <tr><td>White-label client output</td><td>Reporting with branding options on higher plans (check current plan details)</td><td>Yes — white-label reports and emails on Pro and above</td></tr>
@@ -103,7 +105,7 @@ footer .links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin
 <ul><li>You want a very large toolbox and enjoy building rules and scripts.</li><li>You manage Microsoft or Amazon Ads alongside Google.</li><li>You want automation that changes bids and budgets on your behalf.</li><li>You have a team who will invest time learning a big platform.</li></ul>
 <h2>Pick Campaign Owl if…</h2>
 <ul><li>You want to open one screen on Monday and know what to do across every account — not a toolbox to assemble.</li><li>Client-facing output matters: white-label reports, activity reports, and written answers to client questions.</li><li>You want recommendations you approve, with an outcome ledger, rather than automation you have to police.</li><li>You'd rather have a founder who runs accounts answer your email than a support queue.</li></ul>
-<p>Both tools offer a trial with no card, so the honest advice is: run the same account through both for a fortnight and see which one changes what you do on a Monday morning.</p>
+<p>Both trials start without a card, so the honest advice is: run the same account through both for a fortnight and see which one changes what you do on a Monday morning.</p>
 <div class="cta">
   <p><strong>See what your own account is doing.</strong> Connect Google Ads read-only and get your score and the three biggest issues in about a minute — no sign-up, no card, and the Google token is revoked the moment it finishes.</p>
   <a class="btn" href="https://app.campaignowl.com/free-audit">Run the free instant audit →</a>

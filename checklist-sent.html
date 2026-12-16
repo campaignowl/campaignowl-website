@@ -19,7 +19,7 @@
   // counted as accepted before the config lines below send it. Waiting for
   // cookie-consent.js at the foot of the page would be too late.
   try {
-    if (localStorage.getItem('cookie_consent') === 'granted') {
+    if (localStorage.getItem('cookie_consent') === 'granted' && (localStorage.getItem('cookie_consent_at') || '') >= '2026-12-16T20:00:00.000Z') {
       gtag('consent', 'update', {
         ad_storage: 'granted',
         ad_user_data: 'granted',

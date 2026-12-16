@@ -46,6 +46,8 @@ nav{padding:16px 0;border-bottom:1px solid var(--border);margin-bottom:48px}
 nav .container{display:flex;align-items:center;gap:10px}
 .nav-logo-icon{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#f59e0b,#d97706);display:flex;align-items:center;justify-content:center;font-size:18px}
 .nav-logo-text{font-weight:700;font-size:15px;color:var(--bright)}
+.nav-trial{margin-left:auto}
+.nav-trial,.nav-trial:hover{background:var(--amber);color:#fff;font-size:13px;font-weight:700;padding:8px 14px;border-radius:8px;text-decoration:none;white-space:nowrap}
 .content{padding:0 0 80px}
 h1{font-size:28px;font-weight:700;color:var(--bright);margin-bottom:8px}
 .updated{font-size:13px;color:#666;margin-bottom:40px}
@@ -63,12 +65,13 @@ footer p{font-size:12px;color:#444}
   <div class="container">
     <div class="nav-logo-icon">&#x1F989;</div>
     <a href="index.html" class="nav-logo-text" style="color:var(--bright)">CampaignOwl</a>
+    <a href="https://app.campaignowl.com/signup" class="nav-trial">Start free trial</a>
   </div>
 </nav>
 
 <div class="container content">
   <h1>Terms of Service</h1>
-  <p class="updated">Last updated: May 2026</p>
+  <p class="updated">Last updated: December 2026</p>
 
   <h2>1. Agreement</h2>
   <p>By creating an account or using Campaign Owl ("the Service"), you agree to these Terms of Service. If you do not agree, do not use the Service.</p>
@@ -90,6 +93,7 @@ footer p{font-size:12px;color:#444}
   <h2>4. Subscription, billing, and refunds</h2>
   <p>Campaign Owl is a paid service with a 14-day free trial. After the trial, you must subscribe to a paid plan to continue using the Service.</p>
   <ul>
+    <li>You don&rsquo;t need a card to start the trial. Add one by day 7 to keep access for the full 14 days. If you add a card, we charge it when the trial ends unless you cancel first. If you don&rsquo;t, the trial ends and nothing is charged.</li>
     <li>Subscriptions are billed monthly via Stripe</li>
     <li>We may change pricing with 30 days' notice to existing subscribers</li>
     <li>Each plan has a connection limit and a user/team limit &mdash; exceeding either requires an upgrade</li>
@@ -124,7 +128,7 @@ footer p{font-size:12px;color:#444}
   <ul>
     <li>We use read-only access &mdash; we never modify your advertising accounts</li>
     <li>OAuth tokens are encrypted with AES-256-GCM</li>
-    <li>We do not sell or share your data with third parties for marketing</li>
+    <li>We do not sell your data. If you accept optional cookies, we share data about your visit with Google to measure our ads and show you ads that are more relevant to you. If you also start a trial, that includes your email address, which Google&rsquo;s tag scrambles (hashes) before sending. We never use or share data from the advertising accounts you connect for this.</li>
     <li>You can delete all your data at any time</li>
   </ul>
 
