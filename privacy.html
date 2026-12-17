@@ -62,8 +62,12 @@ h2{font-size:18px;font-weight:700;color:var(--bright);margin-top:36px;margin-bot
 p{margin-bottom:16px;font-size:14px}
 ul{margin:0 0 16px 20px;font-size:14px}
 li{margin-bottom:6px}
-footer{border-top:1px solid var(--border);padding:24px 0;text-align:center}
+footer{border-top:1px solid var(--border);padding:24px;text-align:center}
 footer p{font-size:12px;color:#444}
+table.policy{width:100%;border-collapse:collapse;font-size:14px;margin:0 0 16px}
+table.policy th,table.policy td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--border);line-height:1.6}
+table.policy th,table.policy td:first-child{color:var(--bright);font-weight:600}
+@media(max-width:640px){table.policy thead{display:none}table.policy tr{display:block;padding:8px 0;border-bottom:1px solid var(--border)}table.policy td{display:block;padding:0;border:0}table.policy td[data-label]::before{content:attr(data-label);font-weight:600}}
 </style>
 </head>
 <body>
@@ -85,21 +89,60 @@ footer p{font-size:12px;color:#444}
   <p>This privacy policy explains how we collect, use, and protect your information when you use our website and service.</p>
 
   <h2>What data we collect</h2>
-  <p>When you contact us via email, we collect your email address and the content of your message. When you use the CampaignOwl service, we access your advertising account data through official APIs provided by Google Ads and Microsoft Ads.</p>
+  <p>When you contact us via email, we collect your email address and the content of your message. When you use the CampaignOwl service, we access your advertising account data through official APIs provided by Google Ads.</p>
   <p>The advertising data we access includes:</p>
   <ul>
-    <li>Campaign, ad group, and keyword performance metrics</li>
-    <li>Search term reports</li>
-    <li>Budget and spend data</li>
-    <li>Conversion tracking configuration</li>
-    <li>Account structure and settings</li>
-    <li>Change history</li>
+    <li>Account, campaign, ad group, ad, asset and keyword names and settings</li>
+    <li>Performance figures such as spend, clicks, impressions, conversions and conversion value</li>
+    <li>Search terms</li>
+    <li>Budgets, bidding and conversion tracking settings</li>
+    <li>Quality Scores, landing page addresses, product and audience settings</li>
+    <li>Change history, including the email address of the person who made each change</li>
   </ul>
+  <p>We also read the public pages of the websites your ads point to. If you connect Google Tag Manager, we read your container&rsquo;s tags, triggers and variables.</p>
+  <p>You may also give us information yourself, such as client names and email addresses, notes, budgets, business details and documents you upload to the campaign builder.</p>
 
   <h2>How we use your data</h2>
-  <p>We use your advertising data solely to provide the CampaignOwl service — specifically to audit your accounts, identify issues and opportunities, generate health scores and recommendations, and apply optimisations that you approve.</p>
-  <p>We do not sell, rent, or share your advertising data with any third parties. Your data is used exclusively to provide the service to you.</p>
+  <p>We use your advertising data solely to provide the CampaignOwl service — specifically to audit your accounts, identify issues and opportunities, generate health scores and recommendations.</p>
+  <p>We do not sell or rent your advertising data, and we never use it for advertising. We share it only with the companies that help us run Campaign Owl, listed below, and only so they can provide that service to us. We also send it where you ask us to, for example in a client report, to your Slack, or to an AI tool you connect.</p>
   <p><strong>Emails we send you.</strong> We send emails you need to set up and use your account, including about your trial and billing. You get these whatever you choose about marketing. We only send news and PPC tips if you tick the box when you sign up, and we keep a record of when you agreed and the words you agreed to. If you ask for the PPC checklist, we email it to you. We only send the short email course on using it if you tick the box. Our email provider, Resend, sends our emails and holds our news list. To stop news, tips or the course, use the unsubscribe link in any of those emails. We then keep your address on a do-not-email list, so we don&rsquo;t send you marketing again.</p>
+
+  <h2>AI features</h2>
+  <p>Some features use Claude, an AI service from Anthropic. When one of them runs, we send Anthropic the information that feature needs. Some run automatically as part of an audit or a scheduled report. The rest run only when you use them.</p>
+  <table class="policy">
+    <thead><tr><th>Feature</th><th>What we send</th><th>When</th></tr></thead>
+    <tbody>
+      <tr><td>Search term checks</td><td data-label="What we send: ">Search terms, and sometimes the account name</td><td data-label="When: ">Automatically, and when you open them</td></tr>
+      <tr><td>Ad suggestions</td><td data-label="What we send: ">Account, campaign and ad group names, ad text, ad performance, and text from the landing page</td><td data-label="When: ">Automatically</td></tr>
+      <tr><td>Seasonal trends</td><td data-label="What we send: ">Account and campaign names, keywords and target locations</td><td data-label="When: ">Automatically</td></tr>
+      <tr><td>Website coverage</td><td data-label="What we send: ">Services and products found on the website, campaign and ad group names, keywords, product types, and search terms that converted</td><td data-label="When: ">Automatically</td></tr>
+      <tr><td>Client reports</td><td data-label="What we send: ">Account and campaign names, performance figures, completed tasks and their notes, and a summary of account changes</td><td data-label="When: ">Automatically if you schedule reports, or when you create one</td></tr>
+      <tr><td>Client emails and growth proposals</td><td data-label="What we send: ">Client and account names, first names of the contact and sender, your notes, campaign names, performance figures and account changes</td><td data-label="When: ">When you use them</td></tr>
+      <tr><td>Copilot</td><td data-label="What we send: ">Your messages, and the account names, findings and figures needed to answer them</td><td data-label="When: ">When you use it</td></tr>
+      <tr><td>Campaign builder</td><td data-label="What we send: ">What you type in, text from documents you upload, and page addresses from the website</td><td data-label="When: ">When you use it</td></tr>
+      <tr><td>Competitor ad comparison</td><td data-label="What we send: ">The competitor ads you paste in, and your campaign names, ad group names and ad text</td><td data-label="When: ">When you use it</td></tr>
+      <tr><td>Feature requests</td><td data-label="What we send: ">The title and description you write</td><td data-label="When: ">When you send one</td></tr>
+    </tbody>
+  </table>
+  <p>We never send Anthropic your password, your payment details or the keys that connect us to your Google account. We remove the email addresses of people who made account changes before sending change history.</p>
+  <p>Anthropic does not use this information to train its AI models. It normally deletes it within 30 days. It can keep it longer if the law requires it, or if its safety systems flag a breach of its usage rules, in which case it can keep it for up to two years.</p>
+  <p>We keep some of the results, such as search term classifications and ad suggestions, so we don&rsquo;t have to send the same information twice.</p>
+
+  <h2>Companies that help us run Campaign Owl</h2>
+  <table class="policy">
+    <thead><tr><th>Company</th><th>What they do for us</th><th>What they receive</th></tr></thead>
+    <tbody>
+      <tr><td>Supabase</td><td data-label="What they do for us: ">Database and sign-in</td><td data-label="What they receive: ">The data we store</td></tr>
+      <tr><td>Vercel</td><td data-label="What they do for us: ">Runs the app</td><td data-label="What they receive: ">Data passing through the app</td></tr>
+      <tr><td>Anthropic</td><td data-label="What they do for us: ">AI features</td><td data-label="What they receive: ">The information listed above</td></tr>
+      <tr><td>Google</td><td data-label="What they do for us: ">Google Ads and Tag Manager connections, and page speed tests</td><td data-label="What they receive: ">Requests for your account data, and landing page addresses</td></tr>
+      <tr><td>Resend</td><td data-label="What they do for us: ">Sends our emails</td><td data-label="What they receive: ">Email addresses and the content of each email</td></tr>
+      <tr><td>Stripe</td><td data-label="What they do for us: ">Payments</td><td data-label="What they receive: ">Your email address and billing details</td></tr>
+      <tr><td>Sentry</td><td data-label="What they do for us: ">Reports errors in the app</td><td data-label="What they receive: ">Your user ID and email address, and details of the error</td></tr>
+      <tr><td>Open-Meteo</td><td data-label="What they do for us: ">Weather forecasts, if you switch on weather insights</td><td data-label="What they receive: ">The town or city you enter</td></tr>
+    </tbody>
+  </table>
+  <p>Some of these companies may handle data outside the UK. Where they do, we rely on contract terms approved for transferring data from the UK.</p>
 
   <h2>Google APIs &mdash; Limited Use Disclosure</h2>
   <p>If you choose to connect Google Tag Manager, we also access your Tag Manager container configuration (tags, triggers and variables) via the Google Tag Manager API &mdash; solely to read your existing setup and to create the tags and triggers you explicitly ask Campaign Owl to create. We never modify or delete your existing tags, never publish changes without your confirmation, and never access any data beyond container configuration. You can revoke this access at any time from your Google account security settings.</p>
@@ -111,11 +154,24 @@ footer p{font-size:12px;color:#444}
     <li>Does not use Google Ads data for serving advertisements</li>
     <li>Does not allow humans to read your Google Ads data unless you provide affirmative consent, it is necessary for security purposes, or it is required by law</li>
   </ul>
+  <p>Data we receive from Google APIs is used only to provide Campaign Owl&rsquo;s features to you. We do not use it, and do not allow our AI provider (Anthropic) to use it, to develop, improve or train generalised AI or machine-learning models.</p>
 
   <h2>Data storage and security</h2>
   <p>Your data is stored securely using industry-standard encryption. We use secure cloud infrastructure with access controls, encryption at rest and in transit, and regular security reviews.</p>
-  <p>We retain your advertising data only for as long as your account is active. When you disconnect your advertising accounts or delete your CampaignOwl account, we delete your stored advertising data within 30 days.</p>
-  <p><strong>What we keep after you delete your account.</strong> If you start a free trial, we keep a small record of it, even after you delete your account: the date the trial started, the reference numbers of your organisation and subscription, and a code made from your email address with a secret key. The code isn&rsquo;t your email address, and nobody can work it out from the code without that key. We use this record only to stop repeat free trials, which is our legitimate interest, and we delete it 24 months after the trial started. Stripe, which handles our payments, also keeps its own customer record, with your email address and your subscription and payment history. Deleting your Campaign Owl account doesn&rsquo;t delete that record. You can ask us about it at <a href="mailto:maria@campaignowl.co.uk">maria@campaignowl.co.uk</a>.</p>
+  <p><strong>What we keep after you delete your account.</strong> If you start a free trial, we keep a small record of it, even after you delete your account: the date the trial started, the reference numbers of your organisation and subscription, and a code made from your email address with a secret key. The code isn&rsquo;t your email address, and nobody can work it out from the code without that key. We use this record only to stop repeat free trials, which is our legitimate interest, and we delete it 24 months after the trial started. Stripe, which handles our payments, also keeps its own customer record, with your email address and your subscription and payment history. Deleting your Campaign Owl account doesn&rsquo;t delete that record, because we keep billing records for 6 years for UK tax. You can ask us about it at <a href="mailto:maria@campaignowl.co.uk">maria@campaignowl.co.uk</a>.</p>
+
+  <h2>How long we keep your data</h2>
+  <ul>
+    <li><strong>If you remove an account,</strong> we delete its data and our connection to it straight away. Saved search term classifications, campaign builds and our log of AI use belong to your whole workspace, so they stay until you delete your Campaign Owl account.</li>
+    <li><strong>If you switch an account off,</strong> we stop collecting its data and keep what we already have, so you can switch it back on. To delete it, remove the account.</li>
+    <li><strong>If your trial or subscription ends,</strong> we keep your data for 90 days in case you come back. We then email you, and delete your advertising data and our connection to your accounts 14 days later unless you ask us to keep them. Your login stays, so you can still come back.</li>
+    <li><strong>If you connect accounts but never start a plan,</strong> we keep your data for 90 days after you last used Campaign Owl. We then email you, and delete it 14 days later in the same way. Signing in again starts another 90 days.</li>
+    <li><strong>If you delete your Campaign Owl account,</strong> we delete your data straight away, apart from the billing records below and the small free trial record described under &ldquo;What we keep after you delete your account&rdquo;.</li>
+    <li><strong>Billing records:</strong> we keep billing, invoice and payment records for 6 years, because UK tax law requires it. This applies even after your plan ends or you delete your account. Stripe, which handles our payments, stores them for us.</li>
+    <li><strong>If you use the free audit without an account,</strong> we delete the connection when the audit finishes, and your results after 7 days.</li>
+  </ul>
+  <p>Deleted data can remain in our database backups for up to 30 days.</p>
+  <p>You can also remove our access at any time at <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>.</p>
 
   <h2>Your rights</h2>
   <p>Under UK data protection law (UK GDPR), you have the right to:</p>
@@ -146,7 +202,7 @@ footer p{font-size:12px;color:#444}
   <p>We may update this privacy policy from time to time. Any changes will be posted on this page with an updated date.</p>
 
   <h2>Contact</h2>
-  <p>If you have any questions about this privacy policy or how we handle your data, please contact us at <a href="mailto:hello@campaignowl.com">hello@campaignowl.com</a>.</p>
+  <p>If you have any questions about this privacy policy or how we handle your data, please contact us at <a href="mailto:maria@campaignowl.co.uk">maria@campaignowl.co.uk</a>.</p>
 
   <p style="margin-top:12px">You can also contact the UK Information Commissioner&rsquo;s Office (the supervisory authority for UK data protection) at <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener">ico.org.uk</a>.</p>
 </div>
