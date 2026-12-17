@@ -83,11 +83,12 @@ h1{font-size:34px;font-weight:700;color:var(--bright);line-height:1.25;margin-bo
 .card h2{font-size:17px;font-weight:700;color:var(--bright);margin-bottom:6px}
 .card .hint{font-size:13px;color:#777;margin-bottom:20px}
 label{display:block;font-size:13px;font-weight:600;color:var(--bright);margin:0 0 6px}
-input[type=text],input[type=email]{width:100%;background:#080808;border:1px solid #222;border-radius:10px;padding:12px 14px;font-size:14px;color:var(--bright);font-family:inherit;margin-bottom:16px}
-input:focus{outline:none;border-color:var(--amber)}
 button{width:100%;background:linear-gradient(135deg,#f59e0b,#d97706);border:none;border-radius:10px;padding:14px;font-size:15px;font-weight:700;color:#fff;cursor:pointer;font-family:inherit}
 button:hover{filter:brightness(1.08)}
 button:disabled{opacity:.6;cursor:default}
+.cta,.cta:hover{display:inline-block;background:var(--amber);color:#fff;font-size:15px;font-weight:700;padding:13px 22px;border-radius:10px;text-decoration:none}
+.cta:hover{filter:brightness(1.08)}
+.cta:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
 .consent{font-size:12px;color:#777;line-height:1.6;margin-top:14px}
 .success{display:none;text-align:center;padding:12px 0}
 .success h2{font-size:20px;color:var(--bright);margin-bottom:8px}
@@ -100,6 +101,7 @@ footer p{font-size:12px;color:#444}
 .recaptcha-note{font-size:11px;color:#444;text-align:center;margin-top:10px}
 .recaptcha-note a{color:#666}
 @media (max-width:600px){h1{font-size:26px}.card{padding:24px}}
+.wrap{padding:0 20px}
 </style>
 
 <meta name="robots" content="noindex">
@@ -110,7 +112,8 @@ footer p{font-size:12px;color:#444}
     <div class="success" style="display:block">
       <h1>Check your inbox 📬</h1>
       <p>The checklist is on its way to your email — along with the one check to run before any of the others.</p>
-      <p style="margin-top:24px"><a href="https://app.campaignowl.com/signup">Start a free trial</a> and Campaign Owl audits every account for you, every night.</p>
+      <p style="margin-top:24px">Campaign Owl checks your accounts automatically, so problems don't wait for your next audit.</p>
+      <p style="margin-top:16px"><a class="cta" href="https://app.campaignowl.com/signup">Start free, no card needed</a></p>
       <p style="margin-top:16px"><a href="/">Back to campaignowl.co.uk</a></p>
     </div>
   </div>

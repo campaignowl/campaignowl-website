@@ -147,7 +147,7 @@
       "name": "What is Campaign Owl?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Campaign Owl is a Google Ads audit tool and PPC operations platform built for UK and Ireland agencies. It runs continuous audits across all your client accounts, ranks every finding by severity and monthly £ at risk, manages a recurring PPC task rota, and generates client performance reports comparing each period against the last one and the same period a year earlier."
+        "text": "Campaign Owl is a Google Ads audit tool and PPC operations platform built for UK and Ireland agencies. It audits all your client accounts automatically, ranks every finding by severity and monthly £ at risk, manages a recurring PPC task rota, and generates client performance reports comparing each period against the last one and the same period a year earlier."
       }
     },
     {
@@ -192,6 +192,7 @@
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
+  color-scheme:light;
   /* Light theme (2026-07-27). Warm paper whites matching the in-app design
      system and transactional emails (cream #faf8f3 family), amber brand
      accent darkened to amber-700 for text contrast on light backgrounds.
@@ -354,6 +355,8 @@ footer a:hover{color:var(--amber)}
 .contact-form input:focus,.contact-form textarea:focus{border-color:var(--amber)}
 .contact-form input::placeholder,.contact-form textarea::placeholder{color:var(--dim)}
 .contact-form textarea{resize:vertical;min-height:120px}
+/* Autofilled fields keep our colours: Chrome and Edge ignore background-color here, so paint with an inset shadow. */
+.contact-form input:-webkit-autofill,.contact-form textarea:-webkit-autofill{-webkit-text-fill-color:var(--bright);caret-color:var(--bright);-webkit-box-shadow:0 0 0 1000px var(--card) inset;box-shadow:0 0 0 1000px var(--card) inset}
 .contact-field{margin-bottom:20px}
 .contact-submit{width:100%;padding:14px;border:none;border-radius:8px;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;font-size:14px;font-weight:700;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;font-family:'DM Sans',sans-serif}
 .contact-submit:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(245,158,11,0.3)}
@@ -401,7 +404,7 @@ footer a:hover{color:var(--amber)}
   <div class="container">
     <div class="hero-badge">Now live — <span>14-day free trial</span></div>
     <h1>Your <em>PPC Co-Pilot.</em></h1>
-    <p>The PPC operations platform — audits, daily tasks, performance, and client comms in one place. Campaign Owl watches your Google Ads accounts 24/7, runs your daily optimisation rota, and writes your client updates for you. Built by a PPC specialist with 18 years experience.</p>
+    <p>The PPC operations platform — audits, daily tasks, performance, and client comms in one place. Campaign Owl checks your Google Ads accounts automatically, runs your daily optimisation rota, and writes your client updates for you. Built by a PPC specialist with 18 years experience.</p>
     <div class="hero-ctas">
       <a href="https://app.campaignowl.com/api/demo/login" class="hero-contact">See the live demo — no sign-up →</a>
       <a href="https://app.campaignowl.com/free-audit" class="hero-demo">Audit my own account, free</a>
@@ -483,7 +486,7 @@ footer a:hover{color:var(--amber)}
     <div style="max-width:640px">
       <div class="section-label">The solution</div>
       <h2 class="section-title">Not just an audit tool — a PPC operations platform</h2>
-      <p style="font-size:15px;line-height:1.8;margin-bottom:16px">Campaign Owl continuously audits your Google Ads accounts, surfaces exactly what's wrong, and tells you <span class="highlight">exactly how to fix it</span> — then turns any finding into a tracked task in one click.</p>
+      <p style="font-size:15px;line-height:1.8;margin-bottom:16px">Campaign Owl audits your Google Ads accounts automatically, surfaces exactly what's wrong, and tells you <span class="highlight">exactly how to fix it</span> — then turns any finding into a tracked task in one click.</p>
       <p style="font-size:15px;line-height:1.8">Built by a PPC specialist with <span class="highlight">18 years of hands-on experience</span> managing millions in ad spend. Audits, daily tasks, performance investigations and client comms — every part is grounded in how agencies actually run PPC, day to day.</p>
     </div>
     <div style="margin-top:48px">
@@ -874,11 +877,11 @@ footer a:hover{color:var(--amber)}
     <div class="contact-form" id="contact-form">
       <div class="contact-field">
         <label for="cf-name">Your name</label>
-        <input type="text" id="cf-name" placeholder="Jane Smith">
+        <input type="text" id="cf-name" autocomplete="name" placeholder="Jane Smith">
       </div>
       <div class="contact-field">
         <label for="cf-email">Email address *</label>
-        <input type="email" id="cf-email" placeholder="you@example.com" required>
+        <input type="email" id="cf-email" autocomplete="email" placeholder="you@example.com" required>
       </div>
       <div class="contact-field">
         <label for="cf-message">Message *</label>
