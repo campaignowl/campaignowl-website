@@ -134,7 +134,7 @@ footer .legal{margin-top:8px}
   <h3>Match tracking to the business model</h3>
   <ul role="list">
     <li class="pt"><span class="n">15</span> <span><strong>Ecommerce: a Purchase action with revenue values exists.</strong></span></li>
-    <li class="pt"><span class="n">16</span> <span><strong>Ecommerce: funnel events (Add to Cart, Begin Checkout) tracked</strong> as secondary signals — they speed up learning on low-volume accounts.</span></li>
+    <li class="pt"><span class="n">16</span> <span><strong>Ecommerce: funnel events (Add to Cart, Begin Checkout) tracked as Secondary</strong> — Secondary actions are for reporting, and bidding doesn't use them. Check nothing important, such as Purchase, is stuck as Secondary.</span></li>
     <li class="pt"><span class="n">17</span> <span><strong>Lead gen: at least one real lead conversion</strong> (form, quote, booking).</span></li>
     <li class="pt"><span class="n">18</span> <span><strong>Lead gen: secondary touchpoints tracked</strong> — calls, email clicks, chat — so the account sees the whole enquiry picture.</span></li>
   </ul>
@@ -146,7 +146,7 @@ footer .legal{margin-top:8px}
     <li class="pt"><span class="n">19</span> <span><strong>Spend on non-converting terms</strong> — terms with meaningful spend and zero conversions: negative the clearly irrelevant today.</span></li>
     <li class="pt"><span class="n">20</span> <span><strong>Dead terms over 365 days</strong> — a year of spend with nothing back has had its chance; negative immediately.</span></li>
     <li class="pt"><span class="n">21</span> <span><strong>Converting terms that aren't keywords</strong> — 3+ conversions from a term you never added: add as exact match and take bid control.</span></li>
-    <li class="pt"><span class="n">22</span> <span><strong>Cannibalisation</strong> — the same term matching in 3+ campaigns means you're bidding against yourself; funnel each term to one campaign with campaign-level negatives.</span></li>
+    <li class="pt"><span class="n">22</span> <span><strong>Cannibalisation</strong> — when the same term matches in 3+ campaigns, the wrong campaign or keyword can win the search, which muddles your data and your budgets. Send each term to one campaign with campaign-level negatives.</span></li>
     <li class="pt"><span class="n">23</span> <span><strong>High-impression, near-zero-CTR terms</strong> — hundreds of impressions at under 0.5% CTR drags Quality Score: negative or fix the ad.</span></li>
     <li class="pt"><span class="n">24</span> <span><strong>Terms converting at 3× your average CPA</strong> — negative, or quarantine in a campaign with its own target.</span></li>
     <li class="pt"><span class="n">25</span> <span><strong>Informational searches ("how to", "guide")</strong> — check 3-month data before negating: for service businesses these can be next month's clients. Decide, don't reflex.</span></li>
@@ -171,13 +171,14 @@ footer .legal{margin-top:8px}
     <li class="pt"><span class="n">36</span> <span><strong>ROAS target vs actual sanity</strong> — same check, other direction.</span></li>
   </ul>
 
-  <h3>Bid adjustments (180-day windows)</h3>
+  <h3>Leftover bid adjustments (180-day windows)</h3>
+  <p>Smart Bidding sets its own bids, so clear old adjustments from those campaigns. Only rely on them with Manual CPC or Maximise Clicks.</p>
   <ul role="list">
-    <li class="pt"><span class="n">37</span> <span><strong>Device</strong> — mobile/desktop/tablet converting 30%+ apart deserves an adjustment.</span></li>
-    <li class="pt"><span class="n">38</span> <span><strong>Day &amp; hour</strong> — if Tuesdays convert and Sundays burn, schedule it.</span></li>
-    <li class="pt"><span class="n">39</span> <span><strong>Age</strong> — meaningful conversion-rate gaps across age ranges.</span></li>
-    <li class="pt"><span class="n">40</span> <span><strong>Gender</strong> — same test.</span></li>
-    <li class="pt"><span class="n">41</span> <span><strong>Audiences</strong> — segments converting far above/below average: bid up the winners, trim the rest.</span></li>
+    <li class="pt"><span class="n">37</span> <span><strong>Device</strong> — Smart Bidding ignores these, except −100%, which turns a device off. With Target CPA they change your CPA target instead, so check any you've left on. On manual bidding, adjust when devices convert 30%+ apart.</span></li>
+    <li class="pt"><span class="n">38</span> <span><strong>Day &amp; hour</strong> — Smart Bidding ignores the percentages but still follows the hours you've set, so check you aren't switched off at a time that sells. On manual bidding, bid up the days that convert.</span></li>
+    <li class="pt"><span class="n">39</span> <span><strong>Age</strong> — clear leftover adjustments on Smart Bidding campaigns. Exclusions still work, so check they're deliberate. On manual bidding, adjust where conversion rates clearly differ.</span></li>
+    <li class="pt"><span class="n">40</span> <span><strong>Gender</strong> — same checks as age.</span></li>
+    <li class="pt"><span class="n">41</span> <span><strong>Audiences</strong> — clear leftover adjustments on Smart Bidding campaigns. On manual bidding, bid up segments that convert far above average and trim the rest.</span></li>
   </ul>
 
   <h2>Pass 3 — The compounders <span class="count">(ads, Quality Score, landing pages) · 19 points</span></h2>
@@ -198,7 +199,7 @@ footer .legal{margin-top:8px}
     <li class="pt"><span class="n">49</span> <span><strong>Sitelinks on every meaningful campaign</strong> — 4+ per campaign; free SERP real estate.</span></li>
     <li class="pt"><span class="n">50</span> <span><strong>Callouts everywhere</strong> — 4–6 short trust/benefit lines.</span></li>
     <li class="pt"><span class="n">51</span> <span><strong>PMax asset groups complete</strong> — missing required assets locks the campaign out of whole networks.</span></li>
-    <li class="pt"><span class="n">52</span> <span><strong>No PMax assets rated Low</strong> — replace, don't accumulate.</span></li>
+    <li class="pt"><span class="n">52</span> <span><strong>No PMax assets clearly underperforming others in the same asset group</strong> — replace them, don't just add more.</span></li>
     <li class="pt"><span class="n">53</span> <span><strong>PMax has a real video</strong> — without one Google auto-generates something you would never sign off.</span></li>
   </ul>
 
