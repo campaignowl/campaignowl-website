@@ -8,7 +8,8 @@
  * (LinkedIn, Google, a newsletter). So once a visitor ACCEPTS on the cookie
  * banner we remember the true source (utm params, gclid, or the referrer
  * host), keep it for 90 days in localStorage, and add it to every link into
- * app.campaignowl.com.
+ * app.campaignowl.com. The Google ad click ID is kept the same way, under its
+ * own key because the LATEST ad click counts, not the first (2026-12-17).
  *
  * Until they accept, nothing here is stored, sent or added to a link.
  * Ignoring the banner counts as no. Rejecting, or withdrawing later, deletes
@@ -17,6 +18,7 @@
  */
 (function () {
   var KEY = 'co_first_touch';
+  var CLICK_KEY = 'co_ad_click';
   var CONSENT_KEY = 'cookie_consent'; // written by cookie-consent.js
   var MAX_AGE_MS = 90 * 24 * 60 * 60 * 1000;
   // Markers so each event is sent once per browser session.
@@ -73,8 +75,34 @@
     return ft;
   }
 
+  // The Google ad click, as "type.id.time", for the app to read from co_click
+  // (src/lib/attribution/ad-click.ts there checks it). Kept for 90 days from
+  // the click. Reloading the same ad link keeps the original time.
+  function adClick() {
+    var saved = '';
+    try {
+      saved = localStorage.getItem(CLICK_KEY) || '';
+      if (saved && !(Date.now() - Number(saved.split('.')[2]) < MAX_AGE_MS)) {
+        saved = '';
+        localStorage.removeItem(CLICK_KEY);
+      }
+      var p = new URLSearchParams(window.location.search);
+      var types = ['gclid', 'gbraid', 'wbraid'];
+      for (var i = 0; i < types.length; i++) {
+        var id = p.get(types[i]) || '';
+        if (!/^[\w-]{10,250}$/.test(id)) continue;
+        if (saved.split('.')[1] !== id) {
+          saved = types[i] + '.' + id + '.' + Date.now();
+          localStorage.setItem(CLICK_KEY, saved);
+        }
+        break;
+      }
+    } catch (e) {}
+    return saved;
+  }
+
   function wipe() {
-    try { localStorage.removeItem(KEY); } catch (e) {}
+    try { localStorage.removeItem(KEY); localStorage.removeItem(CLICK_KEY); } catch (e) {}
     try {
       sessionStorage.removeItem(KEY); // where it was kept before 2026-12-16
       for (var i = 0; i < SESSION_KEYS.length; i++) sessionStorage.removeItem(SESSION_KEYS[i]);
@@ -89,13 +117,17 @@
   }
 
   function decorate(ft) {
+    var click = adClick();
     var links = document.querySelectorAll('a[href*="' + APP_HOST + '"]');
     for (var i = 0; i < links.length; i++) {
       try {
         var u = new URL(links[i].getAttribute('href'), window.location.href);
         if (u.hostname !== APP_HOST) continue;
-        if (u.searchParams.get('utm_source')) continue; // hand-written tags win
+        var tagged = !!u.searchParams.get('utm_source'); // hand-written tags win
+        if (tagged && !click) continue;
         originals.push({ el: links[i], href: links[i].getAttribute('href') });
+        if (click) u.searchParams.set('co_click', click);
+        if (tagged) { links[i].setAttribute('href', u.toString()); continue; }
         u.searchParams.set('utm_source', ft.s);
         u.searchParams.set('utm_medium', ft.m);
         if (ft.c) u.searchParams.set('utm_campaign', ft.c);
@@ -121,7 +153,7 @@
     var ft = active;
     var KEY_SENT = 'co_visit_sent';
     try { if (sessionStorage.getItem(KEY_SENT)) return; } catch (e) {}
-    var payload = JSON.stringify({ s: ft.s, m: ft.m, c: ft.c || null, p: location.pathname + location.search, r: document.referrer || null });
+    var payload = JSON.stringify({ s: ft.s, m: ft.m, c: ft.c || null, p: location.pathname + location.search, r: document.referrer || null }); // the app drops click IDs from both
     var url = 'https://app.campaignowl.com/api/visit';
     try {
       if (navigator.sendBeacon) navigator.sendBeacon(url, new Blob([payload], { type: 'text/plain' }));
