@@ -8,7 +8,7 @@
  * (LinkedIn, Google, a newsletter). So once a visitor ACCEPTS on the cookie
  * banner we remember the true source (utm params, gclid, or the referrer
  * host), keep it for 90 days in localStorage, and add it to every link into
- * app.campaignowl.com. The Google ad click ID is kept the same way, under its
+ * app.campaignowl.com, under our own co_ names (never utm tags). The Google ad click ID is kept the same way, under its
  * own key because the LATEST ad click counts, not the first (2026-12-17).
  *
  * Until they accept, nothing here is stored, sent or added to a link.
@@ -123,14 +123,18 @@
       try {
         var u = new URL(links[i].getAttribute('href'), window.location.href);
         if (u.hostname !== APP_HOST) continue;
-        var tagged = !!u.searchParams.get('utm_source'); // hand-written tags win
+        var tagged = !!u.searchParams.get('utm_source') || !!u.searchParams.get('co_source'); // hand-written tags win
         if (tagged && !click) continue;
         originals.push({ el: links[i], href: links[i].getAttribute('href') });
         if (click) u.searchParams.set('co_click', click);
         if (tagged) { links[i].setAttribute('href', u.toString()); continue; }
-        u.searchParams.set('utm_source', ft.s);
-        u.searchParams.set('utm_medium', ft.m);
-        if (ft.c) u.searchParams.set('utm_campaign', ft.c);
+        // Our own names, not utm tags (2026-12-21): Google Analytics reads utm
+        // tags too, and counted every click through to the app as a new
+        // visit from that source. The app reads these in
+        // src/lib/attribution/first-touch.ts.
+        u.searchParams.set('co_source', ft.s);
+        u.searchParams.set('co_medium', ft.m);
+        if (ft.c) u.searchParams.set('co_campaign', ft.c);
         // The app treats the source as a guess when told so, and reads the
         // first page, referrer and time from here (src/lib/attribution).
         if (ft.i) u.searchParams.set('co_inferred', '1');
@@ -140,7 +144,7 @@
         // The campaign's own utm_content, else which button on the site sent
         // them — free extra signal.
         var label = ft.n || (links[i].textContent || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
-        if (label) u.searchParams.set('utm_content', label);
+        if (label) u.searchParams.set('co_button', label);
         links[i].setAttribute('href', u.toString());
       } catch (e) {}
     }
