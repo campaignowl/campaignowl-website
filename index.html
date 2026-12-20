@@ -171,7 +171,7 @@
       "name": "Does Campaign Owl make changes to my Google Ads?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Campaign Owl is read-only. It connects to Google Ads via OAuth with read-only scope and analyses your data to surface findings and recommendations. It never modifies your campaigns, bids, budgets, or keywords."
+        "text": "No. Campaign Owl connects with Google's standard Google Ads permission, but only reads data. It never makes changes to your accounts."
       }
     },
     {
@@ -231,6 +231,7 @@ nav .container{display:flex;align-items:center;justify-content:space-between}
 .hero h1{font-family:'Playfair Display',serif;font-size:clamp(36px,6vw,64px);font-weight:800;color:var(--bright);line-height:1.1;margin-bottom:24px;letter-spacing:-1px}
 .hero h1 em{font-style:normal;color:var(--amber)}
 .hero p{font-size:18px;color:var(--text);max-width:580px;margin:0 auto 40px;line-height:1.7}
+.hero p.hero-sub{font-size:clamp(20px,3.2vw,28px);font-weight:700;color:var(--bright);max-width:680px;margin:0 auto 16px;line-height:1.3;letter-spacing:-0.3px;text-wrap:balance}
 .hero-contact{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border-radius:8px;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;font-weight:700;font-size:14px;transition:transform 0.2s,box-shadow 0.2s;cursor:pointer;border:none}
 .hero-contact:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(245,158,11,0.35);text-decoration:none;color:#fff}
 .hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;align-items:center}
@@ -402,25 +403,61 @@ footer a:hover{color:var(--amber)}
 <!-- HERO -->
 <section class="hero">
   <div class="container">
-    <div class="hero-badge">Now live — <span>14-day free trial</span></div>
+    <!-- From 09:00 UK on 4 January 2027, and only while founding places are
+         open (asked live), this becomes the Founding 50 link. See the script
+         after this section. -->
+    <div class="hero-badge" id="hero-badge">Now live — <span>14-day free trial</span></div>
     <h1>Your <em>PPC Co-Pilot.</em></h1>
-    <p>The PPC operations platform — audits, daily tasks, performance, and client comms in one place. Campaign Owl checks your Google Ads accounts automatically, runs your daily optimisation rota, and writes your client updates for you. Built by a PPC specialist with 18 years experience.</p>
+    <p class="hero-sub">Catch Google Ads problems before your clients do.</p>
+    <p>Campaign Owl checks every account automatically, flags what's broken or wasting spend, and drafts your client updates. Built by a PPC specialist with 18 years' experience.</p>
     <div class="hero-ctas">
-      <a href="https://app.campaignowl.com/api/demo/login" class="hero-contact">See the live demo — no sign-up →</a>
-      <a href="https://app.campaignowl.com/free-audit" class="hero-demo">Audit my own account, free</a>
+      <a href="https://app.campaignowl.com/api/demo/login" class="hero-contact" id="hero-main">See the live demo — no sign-up →</a>
+      <a href="https://app.campaignowl.com/free-audit" class="hero-demo" id="hero-second">Audit my own account, free</a>
     </div>
-    <div style="margin-top:22px;display:flex;justify-content:center;gap:10px 28px;flex-wrap:wrap;font-size:12.5px;color:var(--dim)">
-      <a href="#tour" style="color:var(--amber);font-weight:600">▶ Watch the 90-second tour</a>
-      <span>✓ Live demo and free audit — no sign-up</span>
-      <span>✓ Start free, no card needed. Add a card by day 7 to keep your full 14-day trial.</span>
-      <span>✓ No contracts — cancel anytime</span>
-      <span>✓ Read-only by default: your accounts stay untouched</span>
+    <p style="margin:22px auto 0;font-size:13px"><a href="#tour" style="color:var(--amber);font-weight:600">▶ Watch the 90-second tour</a></p>
+    <div style="margin-top:12px;display:flex;justify-content:center;gap:8px 28px;flex-wrap:wrap;font-size:12.5px;color:var(--dim)">
+      <span>✓ Start free, no card needed</span>
+      <span>✓ Read-only: we never change your accounts</span>
+      <span>✓ Cancel anytime</span>
     </div>
     <div class="hero-platforms">
-      <span>Google Ads</span>
+      <span>Built for Google Ads</span>
     </div>
   </div>
 </section>
+<script>
+// Hero switch for the January launch, 09:00 UK time on Monday 4 January 2027.
+//  - Buttons: the Health Check becomes the main button, the demo second.
+//    Decided by the visitor's clock, so there is no flash on load.
+//  - Badge: the Founding 50 link, shown only while places are open. That is
+//    asked live from the app; on any doubt the badge stays as it is.
+(function () {
+  if (Date.now() < Date.parse('2027-01-04T09:00:00Z')) return;
+  var main = document.getElementById('hero-main'), second = document.getElementById('hero-second');
+  if (main && second) {
+    main.href = 'https://app.campaignowl.com/free-audit';
+    main.textContent = 'Run a free Health Check →';
+    second.href = 'https://app.campaignowl.com/api/demo/login';
+    second.textContent = 'See the live demo, no sign-up';
+  }
+  var badge = document.getElementById('hero-badge');
+  if (!badge || !window.fetch) return;
+  fetch('https://app.campaignowl.com/api/founding/places', { cache: 'no-store', credentials: 'omit' })
+    .then(function (r) { if (!r.ok) throw new Error('status'); return r.json(); })
+    .then(function (d) {
+      if (d.state !== 'open') return;
+      var link = document.createElement('a');
+      link.href = '/founding-50';
+      link.className = 'hero-badge';
+      link.id = 'hero-badge';
+      link.style.color = 'var(--amber)';
+      link.style.fontWeight = '600';
+      link.textContent = 'Founding 50: lock your price for life →';
+      badge.parentNode.replaceChild(link, badge);
+    })
+    .catch(function () {});
+})();
+</script>
 
 <!-- VIDEO TOUR: click-to-play. Nothing loads from YouTube until the visitor
      presses play (poster is a local file; the player is the no-cookie domain). -->
