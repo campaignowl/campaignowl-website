@@ -792,6 +792,8 @@ footer a:hover{color:var(--amber)}
       <div class="section-label">Pricing</div>
       <h2 class="section-title">Simple, transparent pricing</h2>
       <div class="section-subtitle" style="margin-left:auto;margin-right:auto">Start free, no card needed. Add a card by day 7 to keep your full 14-day trial. All prices exclude VAT.</div>
+      <!-- Founding 50: shown only while places are open, with the live count. No number is written here. -->
+      <p id="f50-line" hidden style="font-size:14px;color:var(--text);max-width:600px;margin:-24px auto 40px;line-height:1.6"><strong style="color:var(--bright)">Founding 50:</strong> <span id="f50-line-count"></span> Become a paying customer by 31 March 2027 and today's price is locked for as long as you stay subscribed. <a href="/founding-50">See the Founding 50 terms</a></p>
     </div>
     <div class="pricing-grid">
       <!-- Starter -->
@@ -1019,5 +1021,21 @@ async function submitContactForm() {
   })();
 </script>
 <script src="attribution.js"></script>
+<script>
+// Founding 50 line in the pricing section: only while places are open, and
+// only with the number counted live. Any doubt and the line stays hidden.
+(function () {
+  var line = document.getElementById('f50-line');
+  if (!line || !window.fetch) return;
+  fetch('https://app.campaignowl.com/api/founding/places', { cache: 'no-store', credentials: 'omit' })
+    .then(function (r) { if (!r.ok) throw new Error('status'); return r.json(); })
+    .then(function (d) {
+      if (d.state !== 'open' || !Number.isInteger(d.placesLeft) || d.placesLeft < 1 || d.placesLeft > d.total) return;
+      document.getElementById('f50-line-count').textContent = d.placesLeft + ' of ' + d.total + ' places left.';
+      line.hidden = false;
+    })
+    .catch(function () {});
+})();
+</script>
 </body>
 </html>
