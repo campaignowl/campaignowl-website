@@ -518,6 +518,13 @@ nav .nav-trial,nav .nav-trial:hover,nav .nav-links .nav-trial,nav .nav-links .na
 nav a[style*='--amber']{color:#F5A524!important}
 a.cta,a.cta:hover,.choices a.main,.choices a.main:hover,.cta a.btn,form button:not(.video-poster),button.submit{background:#F5A524!important;color:#0B1630!important;border-radius:10px}
 .video-play{background:#F5A524!important;color:#0B1630!important}
+.problem-icon{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:#EEF1F6;color:#0B1630;font-size:0}
+.problem-card::before{background:#F5A524;opacity:1}
+.compare-card.us,.compare-card.them{background:#fff;border-color:#E3E8F0}
+.compare-card.them::before{background:#D5DCEA;opacity:1}
+.compare-card.us::before{background:#F5A524}
+.compare-card.them .tag{background:#EEF1F6;color:#4A5875}
+.compare-card.us .tag{background:#FEF3E2;color:#B45309}
 /* end Midnight */
 </style>
 </head>
@@ -622,7 +629,7 @@ a.cta,a.cta:hover,.choices a.main,.choices a.main:hover,.cta a.btn,form button:n
     <h2 class="section-title" style="text-align:center">See what an audit finds, in a minute and a half</h2>
     <div class="video-wrap" id="video-tour" data-video-id="o0ukwFsYqZU">
       <button type="button" class="video-poster" aria-label="Play the 90-second Campaign Owl tour">
-        <img src="video-tour-thumb.jpg" alt="Campaign Owl 90-second tour: Google Ads audits for agencies, 100+ checks ranked by pounds at stake" width="1280" height="720" loading="lazy">
+        <img src="video-tour-cover.jpg" alt="Campaign Owl 90-second tour: Google Ads audits for agencies, 100+ checks ranked by pounds at stake" width="1280" height="720" loading="lazy">
         <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
       </button>
     </div>
@@ -654,17 +661,17 @@ a.cta,a.cta:hover,.choices a.main,.choices a.main:hover,.cta a.btn,form button:n
     <div class="section-subtitle">Most accounts have issues hiding in plain sight. Here's what we find again and again.</div>
     <div class="problem-grid">
       <div class="problem-card">
-        <span class="problem-icon">🔴</span>
+        <span class="problem-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l6 6 4-4 8 8"/><path d="M21 11v6h-6"/></svg></span>
         <h3>Wasted Spend</h3>
         <p>In 18 years of audits, I've found wasted spend in most accounts I've opened: irrelevant search terms, poor-performing keywords and broken landing pages.</p>
       </div>
       <div class="problem-card">
-        <span class="problem-icon">⏰</span>
+        <span class="problem-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
         <h3>No Time to Check</h3>
         <p>Agencies managing multiple accounts can't manually audit every campaign every week. Problems go unnoticed for months, quietly draining budget.</p>
       </div>
       <div class="problem-card">
-        <span class="problem-icon">📊</span>
+        <span class="problem-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M3 20h18"/></svg></span>
         <h3>Misleading Data</h3>
         <p>Duplicate conversions, missing tracking, inflated ROAS — you're making decisions on bad data and don't even know it.</p>
       </div>
