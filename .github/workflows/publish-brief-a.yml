@@ -1,0 +1,103 @@
+# Launch publishing job (4 January 2027).
+#
+# Publishes the approved launch pages by bringing the `brief-a` branch into
+# main at 08:45 UK time on Monday 4 January 2027, so nobody has to release
+# anything that morning. GitHub often starts scheduled jobs 5 to 30 minutes
+# late, which is why it is set for 08:45 and not 09:00.
+#
+# It runs once: the date is checked inside the job, and a second run finds
+# nothing left to publish. It can also be started by hand from the Actions
+# tab, either for real or as a rehearsal that publishes nothing.
+#
+# If anything goes wrong (the two branches no longer fit together, or the
+# sitemap check fails) the job stops WITHOUT publishing and emails the
+# operator, and the live site stays exactly as it was.
+#
+# Needs the RESEND_API_KEY repository secret, as the push alert does.
+
+name: Publish launch pages
+on:
+  schedule:
+    - cron: '45 8 4 1 *'
+  workflow_dispatch:
+    inputs:
+      rehearsal:
+        description: 'Rehearsal: do every step except publishing'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: publish-launch-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Only on 4 January 2027 when started by the clock
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u +%F)" != "2027-01-04" ]; then
+            echo "Not 4 January 2027; nothing to do."
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.go == 'true'
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Bring the launch pages into main
+        if: steps.gate.outputs.go == 'true'
+        id: merge
+        run: |
+          git config user.name "Campaign Owl launch job"
+          git config user.email "alerts@campaignowl.co.uk"
+          git fetch origin brief-a
+          if git merge-base --is-ancestor origin/brief-a HEAD; then
+            echo "The launch pages are already published."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git merge --no-edit origin/brief-a
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Sitemap dates, then the sitemap check
+        if: steps.gate.outputs.go == 'true' && steps.merge.outputs.changed == 'true'
+        run: |
+          node .github/scripts/check-sitemap.cjs --fix || true
+          if ! git diff --quiet -- sitemap.xml; then
+            git add sitemap.xml
+            git commit -q -m "Sitemap dates for the launch pages"
+          fi
+          node .github/scripts/check-sitemap.cjs
+      - name: Publish
+        if: steps.gate.outputs.go == 'true' && steps.merge.outputs.changed == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.rehearsal)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git push origin HEAD:main
+          # A push made by this job does not always start a Pages build, so ask for one.
+          curl -sS -f -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds" || echo "Could not request a Pages build; check the Pages tab."
+      - name: Rehearsal summary
+        if: steps.gate.outputs.go == 'true' && github.event_name == 'workflow_dispatch' && inputs.rehearsal
+        run: |
+          echo "Rehearsal only: nothing was published. These files would change on the live site:"
+          git diff --stat origin/main HEAD | tail -40
+      - name: Email the operator if it failed
+        if: failure()
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$RESEND_API_KEY" ]; then echo "RESEND_API_KEY secret missing; cannot email."; exit 1; fi
+          jq -n --arg from "Campaign Owl <alerts@campaignowl.co.uk>" --arg to "maria@campaignowl.co.uk" \
+            --arg subject "Launch pages were NOT published" \
+            --arg html "<p>The job that publishes the launch pages to campaignowl.co.uk stopped before publishing. The live site is unchanged.</p><p><a href=\"$RUN_URL\">See what happened</a></p>" \
+            '{from:$from,to:[$to],subject:$subject,html:$html}' > payload.json
+          curl -sS -f -X POST https://api.resend.com/emails -H "Authorization: Bearer $RESEND_API_KEY" -H "Content-Type: application/json" -d @payload.json
