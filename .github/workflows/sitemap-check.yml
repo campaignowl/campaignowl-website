@@ -1,0 +1,24 @@
+# Sitemap check (standing rule, 2026-12-21).
+#
+# Fails when a public page is missing from sitemap.xml, when a page changed
+# after its lastmod date, or when the sitemap still lists a page that was
+# removed or marked noindex. The same script is run by hand before each push;
+# this is the backstop. Fix with: node .github/scripts/check-sitemap.cjs --fix
+
+name: Sitemap check
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  sitemap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Every public page is in the sitemap with a current date
+        run: node .github/scripts/check-sitemap.cjs
