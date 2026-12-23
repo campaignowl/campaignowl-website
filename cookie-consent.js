@@ -165,9 +165,9 @@
             'background:#ffffff;color:#0B1630;border:1px solid #D5DCEA !important;font-size:13px;font-weight:600;' +
             'border-radius:8px;cursor:pointer;font-family:inherit">Reject optional</button>' +
             '<button id="cc-accept" type="button" ' +
-            'style="flex:1;min-width:140px;padding:10px 14px;border:none;' +
-            'background:#F5A524;color:#0B1630;' +
-            'font-size:13px;font-weight:700;border-radius:8px;cursor:pointer;font-family:inherit">Accept all</button>' +
+            'style="flex:1;min-width:140px;padding:10px 14px;border:1px solid #2a2a2a;' +
+            'background:#ffffff;color:#0B1630;border:1px solid #D5DCEA !important;font-size:13px;font-weight:600;' +
+            'border-radius:8px;cursor:pointer;font-family:inherit">Accept all</button>' +
           '</div>' +
         '</div>' +
       '</div>';

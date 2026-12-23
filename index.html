@@ -531,7 +531,7 @@ a.cta,a.cta:hover,.choices a.main,.choices a.main:hover,.cta a.btn,form button:n
       Campaign Owl
     </a>
     <div class="nav-links">
-      <a href="https://app.campaignowl.com/free-audit" class="nav-link">Free audit</a>
+      <a href="https://app.campaignowl.com/free-audit" class="nav-link">Free audit</a><script src="/launch-switch.js"></script>
       <a href="#features" class="nav-link">Features</a>
       <a href="blog/" class="nav-link">Blog</a>
       <a href="#pricing" class="nav-link">Pricing</a>
@@ -575,7 +575,7 @@ a.cta,a.cta:hover,.choices a.main,.choices a.main:hover,.cta a.btn,form button:n
 //  - Badge: the Founding 50 link, shown only while places are open. That is
 //    asked live from the app; on any doubt the badge stays as it is.
 (function () {
-  if (Date.now() < Date.parse('2027-01-04T09:00:00Z')) return;
+  if (!window.coLaunched) return;
   var main = document.getElementById('hero-main'), second = document.getElementById('hero-second');
   if (main && second) {
     main.href = 'https://app.campaignowl.com/free-audit';
@@ -702,11 +702,11 @@ a.cta,a.cta:hover,.choices a.main,.choices a.main:hover,.cta a.btn,form button:n
             <span class="tag">Optimises for Google's revenue</span>
           </div>
         </div>
-        <div class="compare-item"><span class="icon">❌</span><span>Recommends increasing budgets and broadening match types — because more spend benefits Google</span></div>
-        <div class="compare-item"><span class="icon">❌</span><span>Can't tell you your conversion tracking is broken or double-counting — it built the system</span></div>
-        <div class="compare-item"><span class="icon">❌</span><span>Doesn't check your landing pages for speed, mobile issues, or conversion drop-offs</span></div>
-        <div class="compare-item"><span class="icon">❌</span><span>Has no visibility into search term waste or AI-powered intent analysis</span></div>
-        <div class="compare-item"><span class="icon">❌</span><span>Auto-apply suggestions can make changes you never approved</span></div>
+        <div class="compare-item"><span class="icon">❌</span><span>Often recommends raising budgets and broadening match types, both of which increase spend</span></div>
+        <div class="compare-item"><span class="icon">❌</span><span>Won't tell you when a tag stops recording or counts twice</span></div>
+        <div class="compare-item"><span class="icon">❌</span><span>Its recommendations won't tell you a landing page is slow or losing conversions</span></div>
+        <div class="compare-item"><span class="icon">❌</span><span>Won't flag search terms that waste money</span></div>
+        <div class="compare-item"><span class="icon">❌</span><span>Auto-apply, once switched on, makes changes without asking you each time</span></div>
         <div class="compare-item"><span class="icon">❌</span><span>In 18 years of managing accounts, I've turned down far more of Google's recommendations than I've applied</span></div>
       </div>
       <div class="compare-card us">
