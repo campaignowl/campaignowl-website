@@ -6,6 +6,10 @@
 //
 //   node .github/scripts/check-sitemap.cjs          check, exit 1 on any problem
 //   node .github/scripts/check-sitemap.cjs --fix    add missing pages, correct dates, drop removed pages
+//   node .github/scripts/check-sitemap.cjs --fix --published-since=<commit>
+//       as --fix, and every page that differs from <commit> is dated today: the
+//       launch job uses this, so a page's date is the day it went live, not the
+//       day it was written.
 //
 // A page is public unless it carries a robots noindex tag or is a search
 // engine verification file. Its address is its canonical tag when it has one.
@@ -16,6 +20,7 @@ const { execFileSync } = require('child_process')
 const ROOT = path.resolve(__dirname, '..', '..')
 const SITE = 'https://campaignowl.co.uk'
 const FIX = process.argv.includes('--fix')
+const SINCE = (process.argv.find(a => a.startsWith('--published-since=')) || '').split('=')[1] || ''
 const SKIP_DIRS = new Set(['.git', '.github', 'node_modules', 'assets'])
 
 function htmlFiles(dir, out = []) {
@@ -45,8 +50,10 @@ const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')
 const today = ymd(new Date())
 // A commit made just after midnight UK time is still "yesterday" where the check runs.
 const tomorrow = ymd(new Date(Date.now() + 86400000))
-/** The date a page last changed: today when it has changes not yet committed, else its last commit. */
+const publishedNow = new Set(SINCE ? git(['diff', '--name-only', SINCE, 'HEAD']).split('\n').filter(Boolean) : [])
+/** The date a page last changed: today when it has changes not yet committed or is being published now, else its last commit. */
 function lastChanged(file) {
+  if (publishedNow.has(file)) return today
   if (git(['status', '--porcelain', '--', file])) return today
   return git(['log', '-1', '--format=%cs', '--', file]) || today
 }
