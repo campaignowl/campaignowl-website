@@ -42,17 +42,17 @@
 <meta name="twitter:image" content="https://campaignowl.co.uk/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --bg:#fffdf8;--bg-alt:#faf6ec;--surface:#faf7f0;--card:#ffffff;--border:#eee5d6;
-  --text:#5c5344;--bright:#1f1a12;--dim:#8a7c66;
+  --bg:#F3F5F9;--bg-alt:#FFFFFF;--surface:#FFFFFF;--card:#FFFFFF;--border:#E3E8F0;
+  --text:#4A5875;--bright:#0B1630;--dim:#5A6782;
   --amber:#b45309;--amber-dim:#d97706;--amber-glow:rgba(245,158,11,0.09);
   --green:#16a34a;
 }
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
 a{color:var(--amber);text-decoration:none}
 a:hover{text-decoration:underline}
 [hidden]{display:none!important}
@@ -66,11 +66,11 @@ nav .container{display:flex;align-items:center;justify-content:space-between;max
 .hero{padding:140px 0 40px;text-align:center}
 .hero-badge{display:inline-block;padding:6px 16px;border-radius:20px;border:1px solid var(--border);font-size:12px;color:var(--dim);margin-bottom:26px;letter-spacing:0.5px}
 .hero-badge span{color:var(--amber)}
-h1{font-family:'Playfair Display',serif;font-size:clamp(32px,5.4vw,52px);font-weight:800;color:var(--bright);line-height:1.12;margin-bottom:22px;letter-spacing:-1px;text-wrap:balance}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(32px,5.4vw,52px);font-weight:800;color:var(--bright);line-height:1.12;margin-bottom:22px;letter-spacing:-1px;text-wrap:balance}
 h1 em{font-style:normal;color:var(--amber)}
 .lead{font-size:18px;color:var(--text);max-width:620px;margin:0 auto;line-height:1.7}
 section{padding:36px 0}
-h2{font-family:'Playfair Display',serif;font-size:clamp(22px,3.4vw,28px);font-weight:800;color:var(--bright);line-height:1.25;margin-bottom:14px;letter-spacing:-0.3px}
+h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,3.4vw,28px);font-weight:800;color:var(--bright);line-height:1.25;margin-bottom:14px;letter-spacing:-0.3px}
 .list{list-style:none;display:grid;gap:10px}
 .list li{position:relative;padding-left:26px;font-size:15.5px}
 .list li::before{content:'✓';position:absolute;left:0;color:var(--green);font-weight:700}
@@ -101,6 +101,37 @@ footer a:hover{color:var(--amber)}
   .hero{padding:116px 0 28px}
   .lead{font-size:16.5px}
 }
+
+/* Midnight refresh: same tokens as the app */
+body::before{display:none!important}
+h1,h2,h3,.section-title{font-family:'Space Grotesk','Inter',sans-serif;letter-spacing:-0.01em}
+nav{background:#0B1630!important;border-bottom-color:#0B1630!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+nav .nav-logo,nav .nav-logo:hover{color:#fff!important}
+nav .nav-link,nav .nav-links a{color:#C9D2E3}
+nav .nav-link:hover,nav .nav-links a:hover{color:#fff}
+nav .nav-trial,nav .nav-trial:hover,nav .nav-links .nav-trial,nav .nav-links .nav-trial:hover{background:#F5A524!important;color:#0B1630!important}
+.hero-contact,.hero-contact:hover,.contact-submit,.btn:not(.secondary),.btn:not(.secondary):hover{background:#F5A524!important;color:#0B1630!important;border-radius:10px}
+.hero-contact:hover{box-shadow:0 8px 24px rgba(11,22,48,.18)}
+.hero-demo,.btn.secondary,.cta-email{background:#fff;border-color:#D5DCEA;border-radius:10px}
+.hero{background:#0B1630}
+.hero::before{display:none}
+.hero h1{color:#fff}
+.hero h1 em{color:#F5A524}
+.hero p{color:#C9D2E3}
+.hero p.hero-sub{color:#fff}
+.hero p.hero-eyebrow{color:#F5A524}
+.hero .hero-demo,.hero .hero-demo:hover{background:transparent;color:#fff;border-color:#2E3D5C}
+.hero .hero-badge{border-color:#2E3D5C;color:#C9D2E3}
+.hero .hero-badge span{color:#F5A524}
+.hero .hero-platforms{color:#C9D2E3;opacity:.7}
+.hero .hero-ctas a:not(.hero-contact){background:transparent!important;color:#fff!important;border-color:#2E3D5C!important}
+.hero a:not(.hero-contact):not(.hero-demo),.hero button:not(.video-poster){color:#F5A524}
+.hero .hero-ticks,.hero .hero-ticks span,.hero .container>div:not([class]),.hero .container>p:not([class]){color:#AEB8CC}
+.hero .container>p:not([class]){color:#C9D2E3}
+nav a[style*='--amber']{color:#F5A524!important}
+a.cta,a.cta:hover,.choices a.main,.choices a.main:hover,.cta a.btn,form button:not(.video-poster),button.submit{background:#F5A524!important;color:#0B1630!important;border-radius:10px}
+.video-play{background:#F5A524!important;color:#0B1630!important}
+/* end Midnight */
 </style>
 </head>
 <body>

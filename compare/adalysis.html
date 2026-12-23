@@ -36,10 +36,10 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#fffdf8;--surface:#faf7f0;--border:#eee5d6;--text:#5c5344;--bright:#1f1a12;--amber:#b45309;--dim:#8a8070}
-body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+:root{--bg:#F3F5F9;--surface:#FFFFFF;--border:#E3E8F0;--text:#4A5875;--bright:#0B1630;--amber:#b45309;--dim:#5A6782}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
 a{color:var(--amber);text-decoration:none}a:hover{text-decoration:underline}
 .container{max-width:720px;margin:0 auto;padding:0 24px}
 nav{padding:16px 0;border-bottom:1px solid var(--border);margin-bottom:40px}
@@ -72,14 +72,45 @@ footer{border-top:1px solid var(--border);padding:24px 0;text-align:center}
 footer p{font-size:12px;color:var(--dim)}
 footer .links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:10px;font-size:13px}
 .table-scroll{overflow-x:auto;margin:18px 0 24px}.table-scroll table{margin:0}
-@media(max-width:600px){th,td{padding:9px 6px 9px 0}table{font-size:12.5px}h1{font-size:28px}.nav-links{gap:10px;font-size:12px}.nav-links a{white-space:nowrap}.nav-links .nav-trial{padding:8px 10px}.nav-logo{gap:8px;font-size:14px;line-height:1.2}.nav-links a:not(.nav-keep){display:none}}</style>
+@media(max-width:600px){th,td{padding:9px 6px 9px 0}table{font-size:12.5px}h1{font-size:28px}.nav-links{gap:10px;font-size:12px}.nav-links a{white-space:nowrap}.nav-links .nav-trial{padding:8px 10px}.nav-logo{gap:8px;font-size:14px;line-height:1.2}.nav-links a:not(.nav-keep){display:none}}
+/* Midnight refresh: same tokens as the app */
+body::before{display:none!important}
+h1,h2,h3,.section-title{font-family:'Space Grotesk','Inter',sans-serif;letter-spacing:-0.01em}
+nav{background:#0B1630!important;border-bottom-color:#0B1630!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+nav .nav-logo,nav .nav-logo:hover{color:#fff!important}
+nav .nav-link,nav .nav-links a{color:#C9D2E3}
+nav .nav-link:hover,nav .nav-links a:hover{color:#fff}
+nav .nav-trial,nav .nav-trial:hover,nav .nav-links .nav-trial,nav .nav-links .nav-trial:hover{background:#F5A524!important;color:#0B1630!important}
+.hero-contact,.hero-contact:hover,.contact-submit,.btn:not(.secondary),.btn:not(.secondary):hover{background:#F5A524!important;color:#0B1630!important;border-radius:10px}
+.hero-contact:hover{box-shadow:0 8px 24px rgba(11,22,48,.18)}
+.hero-demo,.btn.secondary,.cta-email{background:#fff;border-color:#D5DCEA;border-radius:10px}
+.hero{background:#0B1630}
+.hero::before{display:none}
+.hero h1{color:#fff}
+.hero h1 em{color:#F5A524}
+.hero p{color:#C9D2E3}
+.hero p.hero-sub{color:#fff}
+.hero p.hero-eyebrow{color:#F5A524}
+.hero .hero-demo,.hero .hero-demo:hover{background:transparent;color:#fff;border-color:#2E3D5C}
+.hero .hero-badge{border-color:#2E3D5C;color:#C9D2E3}
+.hero .hero-badge span{color:#F5A524}
+.hero .hero-platforms{color:#C9D2E3;opacity:.7}
+.hero .hero-ctas a:not(.hero-contact){background:transparent!important;color:#fff!important;border-color:#2E3D5C!important}
+.hero a:not(.hero-contact):not(.hero-demo),.hero button:not(.video-poster){color:#F5A524}
+.hero .hero-ticks,.hero .hero-ticks span,.hero .container>div:not([class]),.hero .container>p:not([class]){color:#AEB8CC}
+.hero .container>p:not([class]){color:#C9D2E3}
+nav a[style*='--amber']{color:#F5A524!important}
+a.cta,a.cta:hover,.choices a.main,.choices a.main:hover,.cta a.btn,form button:not(.video-poster),button.submit{background:#F5A524!important;color:#0B1630!important;border-radius:10px}
+.video-play{background:#F5A524!important;color:#0B1630!important}
+/* end Midnight */
+</style>
 </head>
 <body>
 <nav>
   <div class="container">
     <a href="/" class="nav-logo"><img src="/logo-512.png" alt="Campaign Owl" width="32" height="32" style="border-radius:8px"> Campaign Owl</a>
     <div class="nav-links">
-      <a href="https://app.campaignowl.com/free-audit">Free audit</a>
+      <a href="https://app.campaignowl.com/free-audit">Free audit</a><script src="/launch-switch.js"></script>
       <a href="/blog/">Blog</a>
       <a href="/compare/">Compare</a>
       <a href="/#pricing">Pricing</a>
