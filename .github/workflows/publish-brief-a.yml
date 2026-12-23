@@ -1,13 +1,16 @@
 # Launch publishing job (4 January 2027).
 #
-# Publishes the approved launch pages by bringing the `brief-a` branch into
+# Publishes the approved launch pages by bringing the launch branch (LAUNCH_BRANCH
+# below: `brief-a`, or `midnight-site` for the same pages in the new design) into
 # main at 08:45 UK time on Monday 4 January 2027, so nobody has to release
 # anything that morning. GitHub often starts scheduled jobs 5 to 30 minutes
 # late, which is why it is set for 08:45 and not 09:00.
 #
 # It runs once: the date is checked inside the job, and a second run finds
 # nothing left to publish. It can also be started by hand from the Actions
-# tab, either for real or as a rehearsal that publishes nothing.
+# tab, either for real or as a rehearsal. A rehearsal does every step, then
+# pushes the result to the `launch-rehearsal` branch instead of main. That
+# branch is not the website, so nothing visitors see changes.
 #
 # If anything goes wrong (the two branches no longer fit together, or the
 # sitemap check fails) the job stops WITHOUT publishing and emails the
@@ -22,9 +25,19 @@ on:
   workflow_dispatch:
     inputs:
       rehearsal:
-        description: 'Rehearsal: do every step except publishing'
+        description: 'Rehearsal: publish to the launch-rehearsal branch, not the website'
         type: boolean
         default: true
+      source:
+        description: 'Branch to publish (default: the one set in the file)'
+        type: choice
+        options: ['default', 'brief-a', 'midnight-site']
+        default: 'default'
+
+# The branch the clock publishes on 4 January. Set to midnight-site only if
+# the new design is approved.
+env:
+  LAUNCH_BRANCH: brief-a
 
 permissions:
   contents: write
@@ -55,16 +68,21 @@ jobs:
       - name: Bring the launch pages into main
         if: steps.gate.outputs.go == 'true'
         id: merge
+        env:
+          PICKED: ${{ inputs.source }}
         run: |
+          SRC="$LAUNCH_BRANCH"
+          if [ "$PICKED" = "brief-a" ] || [ "$PICKED" = "midnight-site" ]; then SRC="$PICKED"; fi
+          echo "Publishing from: $SRC"
           git config user.name "Campaign Owl launch job"
           git config user.email "alerts@campaignowl.co.uk"
-          git fetch origin brief-a
-          if git merge-base --is-ancestor origin/brief-a HEAD; then
+          git fetch origin "$SRC"
+          if git merge-base --is-ancestor "origin/$SRC" HEAD; then
             echo "The launch pages are already published."
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          git merge --no-edit origin/brief-a
+          git merge --no-edit "origin/$SRC"
           echo "changed=true" >> "$GITHUB_OUTPUT"
       - name: Sitemap dates, then the sitemap check
         if: steps.gate.outputs.go == 'true' && steps.merge.outputs.changed == 'true'
@@ -87,7 +105,8 @@ jobs:
       - name: Rehearsal summary
         if: steps.gate.outputs.go == 'true' && github.event_name == 'workflow_dispatch' && inputs.rehearsal
         run: |
-          echo "Rehearsal only: nothing was published. These files would change on the live site:"
+          git push -f origin HEAD:launch-rehearsal
+          echo "Rehearsal only: the website is unchanged. The result is on the launch-rehearsal branch. These files would change on the live site:"
           git diff --stat origin/main HEAD | tail -40
       - name: Email the operator if it failed
         if: failure()
