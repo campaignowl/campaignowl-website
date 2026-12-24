@@ -399,6 +399,7 @@ section{padding:80px 0}
 .feature-card{padding:28px 24px;border-radius:12px;border:1px solid var(--border);background:var(--surface);transition:border-color 0.3s,background 0.3s}
 .feature-card:hover{border-color:var(--amber-dim);background:var(--amber-glow)}
 .feature-icon{width:40px;height:40px;border-radius:10px;background:var(--amber-glow);border:1px solid rgba(245,158,11,0.15);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:16px}
+.features-group{grid-column:1/-1;margin-top:28px;padding-bottom:4px;border-bottom:1px solid var(--border)}.features-group:first-child{margin-top:0}.features-group h3{font-size:18px;font-weight:800;color:var(--bright);margin-bottom:4px}.features-group p{font-size:13px;color:var(--text);margin-bottom:10px}
 .feature-card h3{font-size:14px;font-weight:700;color:var(--bright);margin-bottom:8px}
 .feature-card p{font-size:13px;color:var(--text);line-height:1.7}
 
@@ -651,7 +652,7 @@ footer a:hover{color:var(--amber)}
       <p style="font-size:15px;line-height:1.8">Built by a PPC specialist with <span class="highlight">18 years of hands-on experience</span> managing millions in ad spend. Audits, daily tasks, performance investigations and client comms — every part is grounded in how agencies actually run PPC, day to day.</p>
     </div>
     <div style="margin-top:48px">
-      <img src="screenshot-dashboard.png" alt="Campaign Owl PPC dashboard showing today, yesterday, 7-day and 30-day spend KPIs across Google Ads accounts with biggest movers section" fetchpriority="high" width="2880" height="1800" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--border);box-shadow:0 25px 50px rgba(31,26,18,0.12)" onerror="this.style.display='none'">
+      <img src="screenshot-dashboard.png" alt="Campaign Owl PPC dashboard showing yesterday, 7-day and 30-day spend KPIs across Google Ads accounts with biggest movers section" fetchpriority="high" width="2880" height="1800" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--border);box-shadow:0 25px 50px rgba(31,26,18,0.12)" onerror="this.style.display='none'">
     </div>
   </div>
 </section>
@@ -689,7 +690,7 @@ footer a:hover{color:var(--amber)}
         <div class="compare-item"><span class="icon">✅</span><span>Finds where to cut wasted spend — because saving you money is the whole point</span></div>
         <div class="compare-item"><span class="icon">✅</span><span>Audits your tracking setup and flags duplicate conversions, missing tags, and inflated ROAS</span></div>
         <div class="compare-item"><span class="icon">✅</span><span>Analyses landing pages for speed, conversion funnels, mobile performance, and message match</span></div>
-        <div class="compare-item"><span class="icon">✅</span><span>AI-powered search term classification — spots informational, competitor, and wasted spend instantly</span></div>
+        <div class="compare-item"><span class="icon">✅</span><span>Search terms sorted by intent, so informational, competitor and wasted spend stand out</span></div>
         <div class="compare-item"><span class="icon">✅</span><span>Never changes anything in your account — you make every change yourself</span></div>
         <div class="compare-item"><span class="icon">✅</span><span>Built on 18 years of knowing which recommendations to follow and which to ignore</span></div>
       </div>
@@ -702,7 +703,7 @@ footer a:hover{color:var(--amber)}
   <div class="container" style="text-align:center">
     <div class="section-label">Inside the audit</div>
     <h2 class="section-title">Every issue found, explained, and prioritised</h2>
-    <div class="section-subtitle" style="margin-left:auto;margin-right:auto">Health scores, AI-powered search term analysis, and actionable recommendations — all in one view.</div>
+    <div class="section-subtitle" style="margin-left:auto;margin-right:auto">Health scores, search term analysis and clear recommendations, all in one view.</div>
     <img src="screenshot-account.png" alt="Campaign Owl Google Ads account audit page with health score, severity-scored findings, and monthly £ at risk per finding" loading="lazy" width="2880" height="1800" style="width:100%;height:auto;max-width:900px;border-radius:12px;border:1px solid var(--border);margin-top:24px" onerror="this.style.display='none'">
   </div>
 </section>
@@ -754,40 +755,26 @@ footer a:hover{color:var(--amber)}
     <h2 class="section-title">Everything PPC managers need, in one place</h2>
     <div class="section-subtitle">Audits, daily task management, and client reporting — automated and prioritised by impact.</div>
     <div class="features-grid">
-      <div class="feature-card">
-        <div class="feature-icon">🤖</div>
-        <h3>Ask Claude About Your Accounts</h3>
-        <p>Connect Claude, the AI assistant, to your Campaign Owl workspace and ask in plain English: "which accounts have critical findings?", "how did spend trend this month?", "any anomalies this week?" — answered from your real account data. Strictly read-only, and your Google Ads sign-in is never shared with Claude. (The connection uses a standard called MCP, which Claude Desktop, claude.ai and Claude Code all support.)</p>
-      </div>
+      <div class="features-group"><h3>Find what’s wrong</h3><p>Nightly checks, ranked by what they are likely to cost.</p></div>
       <div class="feature-card">
         <div class="feature-icon">💯</div>
         <h3>Health Score &amp; Audits</h3>
         <p>100+ automated checks across tracking, budgets, keywords, ads, bidding, landing pages, ad schedules and Shopping feeds — including Google's auto-apply switch, Google-written ad copy, PMax landing pages and product disapprovals. Every finding gets a 0–100 severity score and an estimated monthly £ at risk — so you triage by impact, not just category. Bulk dismiss, search, filter, and convert any finding into a tracked task in one click. Manage only some of a client's campaigns? Set a campaign scope and the audit and score cover just the ones you run.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">📰</div>
-        <h3>Ads News: What Google &amp; Microsoft Are Changing</h3>
-        <p>Upcoming launches, sunsets, deadlines and policy changes from Google Ads and Microsoft Advertising, sorted by the date they take effect, each with how it affects an agency, what to prepare and the regions it covers. Read every night from the platforms' own announcement pages, the API sunset tables and the PPC trade press, and checked before it appears: a date is only ever shown when the source states it.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">✅</div>
-        <h3>Recurring PPC Tasks</h3>
-        <p>30+ standard PPC tasks (SQR, bid adjustments, budget pacing, ad refreshes) tracked across every account on the right cadence. Replaces your spreadsheet-and-notebook routine.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">📅</div>
-        <h3>Week Planner</h3>
-        <p>Assign each account to specific weekdays. Drag-and-drop priority order. Different days for different client portfolios. Spot unmanaged accounts at a glance.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">📋</div>
-        <h3>Activity Reports for Clients</h3>
-        <p>Every task completion logged with notes and timestamps. Filter by date and account, export to CSV — ready to send to clients showing exactly what was done and why.</p>
-      </div>
-      <div class="feature-card">
         <div class="feature-icon">🧠</div>
         <h3>AI Search Term Intelligence</h3>
         <p>Spots wasted spend on irrelevant queries. Classifies search terms by intent (transactional, brand, competitor, informational) and lists the negatives worth adding, for you to add yourself.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📡</div>
+        <h3>Tracking Auditor &amp; Container Builder</h3>
+        <p>Dual-layer tracking audit: auto-tagging, primary conversions, and Smart Bidding readiness checked on every account audit. Upload your GTM container for a deep-dive — Conversion Linker, trigger wiring, duplicate firing, and cross-reference with your live Google Ads conversion IDs. Missing tracking? Pick your key conversions and Campaign Owl generates a ready-to-import GTM container — tags, triggers, and Google Ads conversions wired in — for you to import and publish yourself.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📄</div>
+        <h3>Landing Page Speed &amp; UX</h3>
+        <p>Real-user Chrome speed data on your ad landing pages — plus above-fold CTA detection, form-friction checks, trust-signal scans, and vague-CTA flags. Catches conversion killers that PageSpeed alone misses.</p>
       </div>
       <div class="feature-card">
         <div class="feature-icon">🛡️</div>
@@ -800,24 +787,46 @@ footer a:hover{color:var(--amber)}
         <p>Every morning, each account is compared against its own typical day — same weekday, trailing 8 weeks. Spend spikes and collapses, conversions gone quiet, ads that stopped serving: one digest email before your first coffee, and only when something actually moved. Small accounts and normal wobble are filtered out, so an alert always means something.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">📄</div>
-        <h3>Landing Page Speed &amp; UX</h3>
-        <p>Real-user Chrome speed data on your ad landing pages — plus above-fold CTA detection, form-friction checks, trust-signal scans, and vague-CTA flags. Catches conversion killers that PageSpeed alone misses.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">📡</div>
-        <h3>Tracking Auditor &amp; Container Builder</h3>
-        <p>Dual-layer tracking audit: auto-tagging, primary conversions, and Smart Bidding readiness checked on every account audit. Upload your GTM container for a deep-dive — Conversion Linker, trigger wiring, duplicate firing, and cross-reference with your live Google Ads conversion IDs. Missing tracking? Pick your key conversions and Campaign Owl generates a ready-to-import GTM container — tags, triggers, and Google Ads conversions wired in — for you to import and publish yourself.</p>
-      </div>
-      <div class="feature-card">
         <div class="feature-icon">📊</div>
         <h3>Score History &amp; Run Diffs</h3>
         <p>Click the score ring to see a 90-day history chart with grade bands and finding-event markers. Every audit also surfaces a run-over-run diff: how many findings opened, how many resolved, how many persist — so you see trajectory, not just snapshots. Plus a within-workspace benchmark: "+5 pts above your ecommerce accounts avg".</p>
       </div>
       <div class="feature-card">
+        <div class="feature-icon">📰</div>
+        <h3>Ads News: What Google &amp; Microsoft Are Changing</h3>
+        <p>Upcoming launches, sunsets, deadlines and policy changes from Google Ads and Microsoft Advertising, sorted by the date they take effect, each with how it affects an agency, what to prepare and the regions it covers. Read every night from the platforms' own announcement pages, the API sunset tables and the PPC trade press, and checked before it appears: a date is only ever shown when the source states it.</p>
+      </div>
+      <div class="features-group"><h3>Do the daily work</h3><p>The right task on the right account on the right day.</p></div>
+      <div class="feature-card">
+        <div class="feature-icon">✅</div>
+        <h3>Recurring PPC Tasks</h3>
+        <p>30+ standard PPC tasks (SQR, bid adjustments, budget pacing, ad refreshes) tracked across every account on the right cadence. Replaces your spreadsheet-and-notebook routine.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📅</div>
+        <h3>Week Planner</h3>
+        <p>Assign each account to specific weekdays. Drag-and-drop priority order. Different days for different client portfolios. Spot unmanaged accounts at a glance.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">👥</div>
+        <h3>Team Task Assignment</h3>
+        <p>Assign or escalate any task to a teammate — they get an email with the task, account, priority and your note. Spot an issue in an audit, turn it into a task, hand it to whoever owns the fix. Reassign or unassign any time.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📌</div>
+        <h3>Manual Accounts</h3>
+        <p>Start managing a client before they've granted Google Ads access. Add accounts manually to track tasks, notes, budgets and planner weekdays. When they connect later, everything auto-links — zero data lost.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <h3>Bid Stabilisation</h3>
+        <p>After a bid-strategy change, Campaign Owl suppresses further bid suggestions for 28 days while smart bidding recalibrates. No more piling change on top of change before Google has had time to learn.</p>
+      </div>
+      <div class="features-group"><h3>Understand performance</h3><p>What moved, and why.</p></div>
+      <div class="feature-card">
         <div class="feature-icon">📈</div>
         <h3>Performance Dashboard</h3>
-        <p>One glance, four fixed periods — Today, Yesterday, Last 7 days, Last 30 days. Plus a "Biggest movers" section flagging accounts whose 7-day spend or conversions swung sharply vs the prior week. Sortable per-account table grouped by parent MCC.</p>
+        <p>One glance, three fixed periods: Yesterday, Last 7 days and Last 30 days. Plus a "Biggest movers" section flagging accounts whose 7-day spend or conversions swung sharply vs the prior week. Sortable per-account table grouped by parent MCC.</p>
       </div>
       <div class="feature-card">
         <div class="feature-icon">📋</div>
@@ -830,69 +839,9 @@ footer a:hover{color:var(--amber)}
         <p>Answers the "why are conversions down?" call. Compares last 7/14/30/90 days vs prior period and last year, finds your best-ever month, and surfaces what's changed since (paused campaigns, bid strategies, budgets) — including the full Google Ads change history with field-level detail.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">📈</div>
-        <h3>Growth Opportunities</h3>
-        <p>Where to grow next, per account. Campaign Owl flags converting campaigns losing impression share to budget (scale up, with a headroom estimate) and those losing it to Ad Rank (fix Quality Score, bids and assets — step by step). Internal guidance, in the account's own currency.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">🧱</div>
-        <h3>Structure Review</h3>
-        <p>Is the account built right for its industry? A coverage matrix shows which campaigns a well-built account in that industry runs and which this one is missing, then lists what to split, merge or promote: brand in its own campaign, a competitor campaign when competitor terms convert, a 30-conversion floor for Smart Bidding targets, winning search terms promoted at 10 / 30 / 60 conversions. 19 industry tables. A "From the website" section reads the site behind the ads and lists what it sells that no campaign, keyword or product type advertises. "Build it" hands a missing campaign to the Account Builder.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">🧭</div>
-        <h3>Account Strategy</h3>
-        <p>The whole account in one plan. Campaign Owl reads the campaigns, the conversion tracking, the structure and the open audit findings, scores where customers are being lost — reach, attract, convert, retain — and lays out a handful of strategic themes as a Now / 3 / 6 / 12 month plan: where the account is failing the funnel, the evidence, and the moves that sort it. Only the key audit findings make the plan; the rest stay in the audit. Every theme comes in two versions: the internal one with tool links, and a client-safe one you can download as Excel or save as a PDF. Budget moves are suggested with the caveat that the client's goals come first.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">🪄</div>
-        <h3>AI Account Builder</h3>
-        <p>Pick your industry, tick the services you offer, set a budget — and get a complete account build. 15 industries, 87 service templates, Search, Shopping, Display and PMax campaigns. Smart budget tiers control structure. You download it as Excel, or as a file you import into Google Ads Editor yourself.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">💸</div>
-        <h3>AI Cost Tracking + Caps</h3>
-        <p>Every AI call logged with token counts and cost. Per-tier monthly caps stop runaway power-users. A live usage page in Settings. So AI costs never surprise you.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">💬</div>
-        <h3>Client Emails</h3>
-        <p>Answer any client question in a paste-ready email, backed by live account data and change history — never invented numbers. Seven question types: what's changed this month, why conversions are down, why clicks/impressions dropped, why CPC has risen, what competitors are doing (from your Auction Insights), and what the strategy for the account is. Pick the tone — standard, reassuring, or celebratory — and the period; it opens with the client's first name and signs off with yours.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">🛡️</div>
-        <h3>Bid Stabilisation</h3>
-        <p>After a bid-strategy change, Campaign Owl suppresses further bid suggestions for 28 days while smart bidding recalibrates. No more piling change on top of change before Google has had time to learn.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">🏷️</div>
-        <h3>White-Label Reports</h3>
-        <p>Pro plan and above: replace Campaign Owl branding with your own logo, colours, and company name on PDF reports and client emails.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">📌</div>
-        <h3>Manual Accounts</h3>
-        <p>Start managing a client before they've granted Google Ads access. Add accounts manually to track tasks, notes, budgets and planner weekdays. When they connect later, everything auto-links — zero data lost.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">🔗</div>
-        <h3>Share with Clients (No Login)</h3>
-        <p>One-click public share link for any audit. Send a URL, the client sees a clean read-only report (white-label aware if you've branded). No login, no signup, no PDF attachment. Revoke or regenerate any time — the old link stops working the moment you revoke.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">👥</div>
-        <h3>Team Task Assignment</h3>
-        <p>Assign or escalate any task to a teammate — they get an email with the task, account, priority and your note. Spot an issue in an audit, turn it into a task, hand it to whoever owns the fix. Reassign or unassign any time.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">📈</div>
-        <h3>Client Performance Reports</h3>
-        <p>The report clients actually ask for. Spend, clicks, CTR, CPC, conversions, cost per conversion, conversion value and ROAS — each against both the previous period <em>and</em> the same period last year. Daily charts, a campaign-by-campaign breakdown, everything you did that period and why it mattered, and a written summary. Weekly, monthly or quarterly, or this month or quarter so far. Sends as a private link the client opens with no login, and downloads as a clean PDF.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">📬</div>
-        <h3>Reports Hub</h3>
-        <p>Every account's client reporting on one screen: performance reports for one account, one MCC or the whole agency, monthly activity summaries listing every task done and why it mattered, and read-only share links. See at a glance what's switched on for which client. Set it once — clients hear from you on schedule.</p>
+        <div class="feature-icon">⚔️</div>
+        <h3>Competitor Ads</h3>
+        <p>Track competitor domains per account, jump straight to their live ads in Google's Ads Transparency Centre, and run an honest AI side-by-side against your own ads — where they win, where you win, and what to test next.</p>
       </div>
       <div class="feature-card">
         <div class="feature-icon">🌦️</div>
@@ -900,9 +849,61 @@ footer a:hover{color:var(--amber)}
         <p>For weather-driven businesses — trades, travel, seasonal retail — Campaign Owl watches the 7-day forecast for each account's location and flags heatwaves, cold snaps, snow, storms and heavy rain before demand shifts, with what each means for your campaigns.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">⚔️</div>
-        <h3>Competitor Ads</h3>
-        <p>Track competitor domains per account, jump straight to their live ads in Google's Ads Transparency Centre, and run an honest AI side-by-side against your own ads — where they win, where you win, and what to test next.</p>
+        <div class="feature-icon">🤖</div>
+        <h3>Ask Claude About Your Accounts</h3>
+        <p>Connect Claude, the AI assistant, to your Campaign Owl workspace and ask in plain English: "which accounts have critical findings?", "how did spend trend this month?", "any anomalies this week?" — answered from your real account data. Strictly read-only, and your Google Ads sign-in is never shared with Claude. (The connection uses a standard called MCP, which Claude Desktop, claude.ai and Claude Code all support.)</p>
+      </div>
+      <div class="features-group"><h3>Plan and grow</h3><p>Where each account should go next.</p></div>
+      <div class="feature-card">
+        <div class="feature-icon">🧭</div>
+        <h3>Account Strategy</h3>
+        <p>Where is the account losing customers, and what should happen next? Set the goal and target once. Campaign Owl shows spend and results by funnel stage (Reach, Engage, Convert, Retain and grow), names the biggest leak with the numbers behind it, and lays out a Now / 3 / 6 / 12 month plan. Each step has the goal it serves, the KPI that proves it worked and a review date. Awareness campaigns are never judged on last-click cost per conversion.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🧱</div>
+        <h3>Structure Review</h3>
+        <p>Is the account built right for its industry? A coverage matrix shows which campaigns a well-built account in that industry runs and which this one is missing, then lists what to split, merge or promote: brand in its own campaign, a competitor campaign when competitor terms convert, a 30-conversion floor for Smart Bidding targets, winning search terms promoted at 10 / 30 / 60 conversions. 19 industry tables. A "From the website" section reads the site behind the ads and lists what it sells that no campaign, keyword or product type advertises. "Build it" hands a missing campaign to the Account Builder.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📈</div>
+        <h3>Growth Opportunities</h3>
+        <p>Where to grow next, per account. Campaign Owl flags converting campaigns losing impression share to budget (scale up, with a headroom estimate) and those losing it to Ad Rank (fix Quality Score, bids and assets — step by step). Internal guidance, in the account's own currency.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🪄</div>
+        <h3>AI Account Builder</h3>
+        <p>Pick your industry, tick the services you offer, set a budget — and get a complete account build. 15 industries, 87 service templates, Search, Shopping, Display and PMax campaigns. Smart budget tiers control structure. You download it as Excel, or as a file you import into Google Ads Editor yourself.</p>
+      </div>
+      <div class="features-group"><h3>Keep clients informed</h3><p>Reports and answers your clients can read.</p></div>
+      <div class="feature-card">
+        <div class="feature-icon">📈</div>
+        <h3>Client Performance Reports</h3>
+        <p>The report clients actually ask for. Spend, clicks, CTR, CPC, conversions, cost per conversion, conversion value and ROAS — each against both the previous period <em>and</em> the same period last year. Daily charts, a campaign-by-campaign breakdown, everything you did that period and why it mattered, and a written summary. Weekly, monthly or quarterly, or this month or quarter so far. Sends as a private link the client opens with no login, and downloads as a clean PDF.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💬</div>
+        <h3>Client Emails</h3>
+        <p>Answer any client question in a paste-ready email, backed by live account data and change history — never invented numbers. Seven question types: what's changed this month, why conversions are down, why clicks/impressions dropped, why CPC has risen, what competitors are doing (from your Auction Insights), and what the strategy for the account is. Pick the tone — standard, reassuring, or celebratory — and the period; it opens with the client's first name and signs off with yours.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📋</div>
+        <h3>Activity Reports for Clients</h3>
+        <p>Every task completion logged with notes and timestamps. Filter by date and account, export to CSV — ready to send to clients showing exactly what was done and why.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📬</div>
+        <h3>Reports Hub</h3>
+        <p>Every account's client reporting on one screen: performance reports for one account, one MCC or the whole agency, monthly activity summaries listing every task done and why it mattered, and read-only share links. See at a glance what's switched on for which client. Set it once — clients hear from you on schedule.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔗</div>
+        <h3>Share with Clients (No Login)</h3>
+        <p>One-click public share link for any audit. Send a URL, the client sees a clean read-only report (white-label aware if you've branded). No login, no signup, no PDF attachment. Revoke or regenerate any time — the old link stops working the moment you revoke.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏷️</div>
+        <h3>White-Label Reports</h3>
+        <p>Pro plan and above: replace Campaign Owl branding with your own logo, colours, and company name on PDF reports and client emails.</p>
       </div>
     </div>
   </div>
