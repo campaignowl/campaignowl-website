@@ -2,7 +2,9 @@
 // called the Health Check from then on. Decided by the visitor's clock.
 // On a local copy only, add ?launch=1 to see the page as it will be.
 (function () {
-  var local = location.hostname === 'localhost' || location.hostname === '127.0.0.1'
+  // PREVIEW BRANCH ONLY: a Vercel preview address counts as a local copy, so
+  // ?launch=1 works there too. Never merge this line into main.
+  var local = location.hostname === 'localhost' || location.hostname === '127.0.0.1' || /\.vercel\.app$/.test(location.hostname)
   try { if (local && /[?&]launch=1/.test(location.search)) sessionStorage.setItem('co_launch', '1') } catch (e) {}
   var forced = false
   try { forced = local && sessionStorage.getItem('co_launch') === '1' } catch (e) {}
