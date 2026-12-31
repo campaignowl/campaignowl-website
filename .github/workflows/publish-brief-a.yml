@@ -34,10 +34,11 @@ on:
         options: ['default', 'brief-a', 'midnight-site']
         default: 'default'
 
-# The branch the clock publishes on 4 January. Set to midnight-site only if
-# the new design is approved.
+# The branch the clock publishes on 4 January. The new design was approved
+# for the website on 30 December 2026, so this is midnight-site. brief-a is
+# the same pages in the old design, kept as the fallback.
 env:
-  LAUNCH_BRANCH: brief-a
+  LAUNCH_BRANCH: midnight-site
 
 permissions:
   contents: write
@@ -77,6 +78,7 @@ jobs:
           git config user.name "Campaign Owl launch job"
           git config user.email "alerts@campaignowl.co.uk"
           git fetch origin "$SRC"
+          echo "before=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           if git merge-base --is-ancestor "origin/$SRC" HEAD; then
             echo "The launch pages are already published."
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -84,10 +86,13 @@ jobs:
           fi
           git merge --no-edit "origin/$SRC"
           echo "changed=true" >> "$GITHUB_OUTPUT"
+      # Every page this run publishes is dated today in the sitemap: the day it went live.
       - name: Sitemap dates, then the sitemap check
         if: steps.gate.outputs.go == 'true' && steps.merge.outputs.changed == 'true'
+        env:
+          BEFORE: ${{ steps.merge.outputs.before }}
         run: |
-          node .github/scripts/check-sitemap.cjs --fix || true
+          node .github/scripts/check-sitemap.cjs --fix --published-since="$BEFORE" || true
           if ! git diff --quiet -- sitemap.xml; then
             git add sitemap.xml
             git commit -q -m "Sitemap dates for the launch pages"
