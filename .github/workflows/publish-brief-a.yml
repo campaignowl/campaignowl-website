@@ -34,10 +34,11 @@ on:
         options: ['default', 'brief-a', 'midnight-site']
         default: 'default'
 
-# The branch the clock publishes on 4 January. Set to midnight-site only if
-# the new design is approved.
+# The branch the clock publishes on 4 January. The new design was approved
+# for the website on 30 December 2026, so this is midnight-site. brief-a is
+# the same pages in the old design, kept as the fallback.
 env:
-  LAUNCH_BRANCH: brief-a
+  LAUNCH_BRANCH: midnight-site
 
 permissions:
   contents: write
